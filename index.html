@@ -102,18 +102,18 @@ body.clock-gated .shell{visibility:hidden}
   <section class="copy">
     <div class="eyebrow">Service System Upgrade in progress</div>
     <h1>CARDRO<br><em>stronger than ever!</em></h1>
-    <p class="lead">Our platform is currently undergoing scheduled maintenance as we deploy infrastructure upgrades and security enhancements. General maintenance runs daily from 6:20 PM to 9:00 PM. Individual account maintenance begins 10 minutes after general maintenance starts, at 6:30 PM, and is scheduled to finish within 25 minutes.</p>
+    <p class="lead">Our platform is currently undergoing scheduled maintenance as we deploy infrastructure upgrades and security enhancements. General maintenance runs daily from 1:00 AM to 11:00 PM. Individual account maintenance runs daily from 2:22 AM to 8:00 AM.</p>
     <div class="maintenance-card">
       <div class="info-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
       <div><strong>What’s happening?</strong><p>We’re improving platform performance, strengthening security systems, and preparing new features. Verification and account services may be temporarily unavailable.</p></div>
     </div>
     <div class="progress-card" id="progressCard" aria-label="Maintenance progress">
-      <div class="progress-heading"><strong id="progressTitle">General maintenance · 6:20 PM–9:00 PM</strong><span class="progress-percent" id="progressPercent">0%</span></div>
+      <div class="progress-heading"><strong id="progressTitle">General maintenance · 1:00 AM–11:00 PM</strong><span class="progress-percent" id="progressPercent">0%</span></div>
       <div class="progress-track" role="progressbar" aria-label="Maintenance progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
         <div class="progress-fill" id="progressFill"></div>
       </div>
       <div class="progress-meta"><span id="progressStatus">General maintenance starting…</span><span id="progressEta">Running automatically</span></div>
-      <div class="completion-note" id="completionNote">Maintenance sequence completed successfully. The scheduled upgrade steps have reached 100%. The general maintenance window runs daily from 6:20 PM to 9:00 PM. It does not verify live platform availability.</div>
+      <div class="completion-note" id="completionNote">Maintenance sequence completed successfully. The scheduled upgrade steps have reached 100%. The general maintenance window runs daily from 1:00 AM to 11:00 PM. It does not verify live platform availability.</div>
     </div>
 
 
@@ -123,7 +123,7 @@ body.clock-gated .shell{visibility:hidden}
         <div class="progress-fill" id="accountProgressFill"></div>
       </div>
       <div class="progress-meta"><span id="accountProgressStatus">Waiting for the account maintenance window…</span><span id="accountProgressEta">Starts in 10:00</span></div>
-      <div class="completion-note" id="accountCompletionNote">The 25-minute individual account maintenance timeline has completed.</div>
+      <div class="completion-note" id="accountCompletionNote">The 5-hour 38-minute individual account maintenance timeline has completed.</div>
     </div>
 
     <section class="diagnostics-card" id="accountDiagnostics" aria-labelledby="diagTitle">
@@ -182,9 +182,9 @@ function notify(message){
 // No separate time API is used and the visitor's device clock is never a fallback.
 const SCHEDULE_TZ='Asia/Shanghai';
 const SCHEDULE_OFFSET_MS=8*60*60*1000;
-const GENERAL_DURATION_MS=160*60*1000;
-const ACCOUNT_DELAY_MS=10*60*1000;
-const ACCOUNT_DURATION_MS=25*60*1000;
+const GENERAL_DURATION_MS=22*60*60*1000;
+const ACCOUNT_DELAY_MS=82*60*1000;
+const ACCOUNT_DURATION_MS=338*60*1000;
 
 let generalStartedAt=0;
 let accountStartedAt=0;
@@ -291,8 +291,8 @@ function scheduleDayKey(timestamp){
 }
 function getDailyGeneralStart(timestamp){
   const p=scheduleDateParts(timestamp);
-  // Daily start: 18:20 in the configured schedule timezone.
-  return Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day),18,20,0,0)-SCHEDULE_OFFSET_MS;
+  // Daily start: 01:00 in the configured schedule timezone.
+  return Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day),1,0,0,0)-SCHEDULE_OFFSET_MS;
 }
 function refreshDailySchedule(){
   const now=scheduleNow();
@@ -371,7 +371,7 @@ function updateDiagnostics(percent, waiting){
   const foot=document.getElementById('diagFoot');
   if(waiting){
     overall.textContent='ACCOUNT WINDOW SCHEDULED';
-    foot.innerHTML='<strong>Account sequence scheduled:</strong> the individual account timeline begins 10 minutes after general maintenance starts and runs for 25 minutes.';
+    foot.innerHTML='<strong>Account sequence scheduled:</strong> the individual account timeline starts at 2:22 AM and runs until 8:00 AM.';
   }else if(percent>=100){
     overall.textContent='ACCOUNT MAINTENANCE COMPLETE';
     foot.innerHTML='<strong>Account maintenance finished:</strong> all displayed stages have reached their scheduled finalized position.';
@@ -386,7 +386,7 @@ function updateProgress(){
   refreshDailySchedule();
   const now=scheduleNow();
 
-  // General maintenance runs for 160 minutes from 18:20 to 21:00.
+  // General maintenance runs for 22 hours from 1:00 AM to 11:00 PM.
   const generalElapsed=Math.max(0,now-generalStartedAt);
   const generalRatio=Math.min(1,generalElapsed/GENERAL_DURATION_MS);
   const generalPct=Math.floor(generalRatio*100);
@@ -396,8 +396,8 @@ function updateProgress(){
 
   if(now<generalStartedAt){
     progressStatus.textContent='Scheduled maintenance has not started…';
-    progressEta.textContent='160-minute window · starts in '+formatRemaining(generalStartedAt-now);
-    progressTitle.textContent='General maintenance · 6:20 PM–9:00 PM';
+    progressEta.textContent='22-hour window · starts in '+formatRemaining(generalStartedAt-now);
+    progressTitle.textContent='General maintenance · 1:00 AM–11:00 PM';
   }else if(generalPct<20) progressStatus.textContent='Preparing secure infrastructure…';
   else if(generalPct<45) progressStatus.textContent='Applying platform updates…';
   else if(generalPct<70) progressStatus.textContent='Strengthening security systems…';
@@ -405,18 +405,18 @@ function updateProgress(){
   else if(generalPct<100) progressStatus.textContent='Finalising general maintenance…';
 
   if(now<generalStartedAt){
-    // The full 160-minute window remains scheduled; countdown is shown above.
+    // The full 22-hour window remains scheduled; countdown is shown above.
   }else if(generalPct<100){
-    progressEta.textContent=formatRemaining(GENERAL_DURATION_MS-generalElapsed)+' remaining of 160:00';
+    progressEta.textContent=formatRemaining(GENERAL_DURATION_MS-generalElapsed)+' remaining of 22:00:00';
   }else{
     progressCard.classList.add('progress-complete');
     progressTitle.textContent='General maintenance completed';
     progressStatus.textContent='General maintenance timeline completed';
-    progressEta.textContent='160:00 duration · completed';
-    document.getElementById('completionNote').textContent='The daily 6:20 PM–9:00 PM general maintenance window has reached 100%. Individual account maintenance follows its separate 6:30 PM–6:55 PM schedule.';
+    progressEta.textContent='22:00:00 duration · completed';
+    document.getElementById('completionNote').textContent='The daily 1:00 AM–11:00 PM general maintenance window has reached 100%. Individual account maintenance follows its separate 2:22 AM–8:00 AM schedule.';
   }
 
-  // Individual account maintenance: starts 10 minutes after general maintenance begins and runs for 25 minutes.
+  // Individual account maintenance: starts at 2:22 AM and runs until 8:00 AM.
   const accountWait=accountStartedAt-now;
   const accountWaiting=accountWait>0;
   const accountElapsed=accountWaiting?0:Math.max(0,now-accountStartedAt);
@@ -428,29 +428,29 @@ function updateProgress(){
 
   if(accountWaiting){
     accountStatus.textContent='Waiting for individual account window…';
-    accountEta.textContent='25-minute window · starts in '+formatRemaining(accountWait);
+    accountEta.textContent='5-hour 38-minute window · starts in '+formatRemaining(accountWait);
     accountTitle.textContent='Individual account maintenance';
   }else if(accountPct<20){
     accountStatus.textContent='Starting account maintenance checks…';
-    accountEta.textContent=formatRemaining(ACCOUNT_DURATION_MS-accountElapsed)+' remaining of 25:00';
+    accountEta.textContent=formatRemaining(ACCOUNT_DURATION_MS-accountElapsed)+' remaining of 05:38:00';
     accountTitle.textContent='Individual account maintenance';
   }else if(accountPct<45){
     accountStatus.textContent='Processing account service updates…';
-    accountEta.textContent=formatRemaining(ACCOUNT_DURATION_MS-accountElapsed)+' remaining of 25:00';
+    accountEta.textContent=formatRemaining(ACCOUNT_DURATION_MS-accountElapsed)+' remaining of 05:38:00';
   }else if(accountPct<70){
     accountStatus.textContent='Applying account security sequence…';
-    accountEta.textContent=formatRemaining(ACCOUNT_DURATION_MS-accountElapsed)+' remaining of 25:00';
+    accountEta.textContent=formatRemaining(ACCOUNT_DURATION_MS-accountElapsed)+' remaining of 05:38:00';
   }else if(accountPct<90){
     accountStatus.textContent='Verifying account-service sequence…';
-    accountEta.textContent=formatRemaining(ACCOUNT_DURATION_MS-accountElapsed)+' remaining of 25:00';
+    accountEta.textContent=formatRemaining(ACCOUNT_DURATION_MS-accountElapsed)+' remaining of 05:38:00';
   }else if(accountPct<100){
     accountStatus.textContent='Finalising individual account timeline…';
-    accountEta.textContent=formatRemaining(ACCOUNT_DURATION_MS-accountElapsed)+' remaining of 25:00';
+    accountEta.textContent=formatRemaining(ACCOUNT_DURATION_MS-accountElapsed)+' remaining of 05:38:00';
   }else{
     accountCard.classList.add('progress-complete');
     accountTitle.textContent='Individual account maintenance completed';
     accountStatus.textContent='Account timeline completed';
-    accountEta.textContent='25:00 duration · completed';
+    accountEta.textContent='05:38:00 duration · completed';
   }
 
   updateDiagnostics(accountPct,accountWaiting);
@@ -465,7 +465,7 @@ function updateProgress(){
     eyebrow.textContent='General and account timelines completed';
     lead.textContent='Both scheduled maintenance timelines have reached 100%. Confirmed successfully.';
     maintenanceHeading.textContent='Maintenance timelines completed';
-    maintenanceCopy.textContent='The daily 6:20 PM–9:00 PM general timeline and the 25-minute individual-account timeline have both finished. This page displays overall maintenance progress and account maintenance checks.';
+    maintenanceCopy.textContent='The daily 1:00 AM–11:00 PM general timeline and the 2:22 AM–8:00 AM individual-account timeline have both finished. This page displays overall maintenance progress and account maintenance checks.';
     networkValue.textContent='Timelines completed';
     refreshButton.innerHTML='Check status <span aria-hidden="true">↗</span>';
   }else if(generalPct>=100){
@@ -474,9 +474,9 @@ function updateProgress(){
     statusPill.style.borderColor='rgba(72,217,232,.25)';
     statusPill.style.background='rgba(72,217,232,.07)';
     eyebrow.textContent='General maintenance completed · account sequence active';
-    lead.textContent='The 160-minute general maintenance timeline is complete. The individual-account maintenance timeline is continuing separately.';
+    lead.textContent='The 22-hour general maintenance timeline is complete. The individual-account maintenance timeline is continuing separately.';
     maintenanceHeading.textContent='Individual account maintenance';
-    maintenanceCopy.textContent='General maintenance has completed. Your individual account timeline starts at 6:30 PM and runs for 25 minutes, ending at 6:55 PM.';
+    maintenanceCopy.textContent='General maintenance has completed. Your individual account timeline runs from 2:22 AM to 8:00 AM.';
     networkValue.textContent='Account sequence active';
   }else if(now<generalStartedAt){
     statusPill.innerHTML='<i class="dot"></i> Maintenance scheduled';
