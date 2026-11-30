@@ -2,226 +2,489 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080d18">
-<title>VaultX — Crypto Tools, Made Clear</title>
+<title>VaultX — Scheduled Maintenance</title>
 <style>
-:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--panel2:#142239;--line:rgba(157,184,224,.15);--text:#eef5ff;--muted:#8b9bb4;--cyan:#4bd9e8;--blue:#718cff;--green:#49d6a6;--radius:20px;--shadow:0 24px 70px #0007}
-*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 72% -15%,#1b3b5d 0,transparent 38%),radial-gradient(ellipse at 0% 45%,#112b3d 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.shell{max-width:1240px;margin:auto;padding:82px 28px 0}.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:fixed;top:0;left:0;right:0;z-index:20;padding:0 max(28px,calc((100vw - 1184px)/2));background:rgba(8,13,24,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.4px;font-size:20px}
-.brand-mark{height:43px;width:43px;border-radius:14px;background:linear-gradient(145deg,#63e8e5,#6288ff 78%);color:#071522;display:grid;place-items:center;box-shadow:0 8px 28px #4bd9e83d,inset 0 1px #ffffff88;position:relative;overflow:hidden}
-.brand-mark:after{content:"";position:absolute;inset:1px;border:1px solid #ffffff55;border-radius:13px;pointer-events:none}
-.brand-mark svg{width:31px;height:31px}
-.brand-name{display:block;font-size:21px;letter-spacing:2px;font-weight:900;line-height:1;color:#f0f6ff}
-.brand-dot{color:var(--cyan)}
-.brand-name small{display:block;color:#8298b6;font-size:8px;letter-spacing:3px;font-weight:750;margin-top:6px}.brand-mark{height:39px;width:39px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;box-shadow:0 8px 28px #4bd9e844}.brand-mark svg{width:23px;height:23px}.brand em{font-style:normal;color:var(--cyan)}.nav{display:flex;align-items:center;gap:29px;color:#a6b5ca;font-size:12px;font-weight:650}.nav a:hover{color:var(--cyan)}.actions{display:flex;align-items:center;gap:9px}.icon-btn{width:41px;height:41px;border-radius:12px;border:1px solid var(--line);background:#111d30;color:#c3d0e4;display:grid;place-items:center}.icon-btn svg{width:18px}.btn{border:1px solid var(--line);border-radius:12px;padding:12px 17px;background:#14233a;color:#eaf3ff;font-size:12px;font-weight:750;transition:transform .2s,border-color .2s,filter .2s}.btn:hover{transform:translateY(-2px);border-color:#4bd9e877;filter:brightness(1.12)}.btn.primary{background:linear-gradient(105deg,#4bd9e8,#718cff);border:0;color:#061321;box-shadow:0 10px 28px #4bd9e82c}.btn.ghost{background:transparent}.menu-btn{display:none}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px;padding:82px 0 75px;min-height:620px}.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #4bd9e83b;background:#4bd9e80d;color:#8beaf0;border-radius:99px;padding:8px 12px;font-size:10px;letter-spacing:1.3px;font-weight:800;text-transform:uppercase}.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px #49d6a622}.hero h1{font-size:clamp(42px,5.3vw,69px);line-height:1.04;letter-spacing:-3.5px;margin:22px 0 19px;max-width:650px}.hero h1 span{background:linear-gradient(100deg,#62e4ec,#8ea3ff 75%);background-clip:text;color:transparent}.hero-copy{font-size:15px;line-height:1.8;color:#9aabc3;max-width:520px;margin:0}.hero-actions{display:flex;gap:11px;align-items:center;margin-top:29px;flex-wrap:wrap}.hero-actions .btn{padding:14px 20px}.trustline{display:flex;align-items:center;gap:12px;margin-top:34px;color:#7f90aa;font-size:10px}.trust-icons{display:flex}.trust-icons i{font-style:normal;width:25px;height:25px;margin-left:-5px;border:2px solid var(--bg);border-radius:50%;display:grid;place-items:center;font-size:9px;background:#203a55;color:#d8faff}.trust-icons i:first-child{margin-left:0}
-.visual{position:relative;min-height:420px;display:grid;place-items:center}.orb{position:absolute;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4bd9e82d,transparent 62%);filter:blur(8px)}.orbit{position:absolute;width:365px;height:365px;border:1px solid #4bd9e827;border-radius:50%;transform:rotate(-25deg) scaleY(.62)}.orbit.two{width:440px;height:440px;transform:rotate(42deg) scaleY(.55);border-color:#718cff2c}.core-card{position:relative;width:min(100%,390px);padding:23px;border-radius:24px;border:1px solid #8ab4df30;background:linear-gradient(145deg,#172943eF,#0d192beF);box-shadow:0 30px 90px #0008, inset 0 1px #ffffff12;backdrop-filter:blur(18px);transform:rotateY(-7deg) rotateX(3deg)}.core-head{display:flex;align-items:center;justify-content:space-between}.core-label{font-size:10px;color:#9aabc4;letter-spacing:1px;text-transform:uppercase}.shield{width:37px;height:37px;border-radius:12px;background:#4bd9e817;color:var(--cyan);display:grid;place-items:center}.shield svg{width:20px}.core-title{font-size:22px;font-weight:800;margin:19px 0 6px}.core-sub{font-size:10px;color:var(--muted)}.sparkline{height:105px;margin:18px 0 15px}.sparkline svg{width:100%;height:100%;overflow:visible}.tool-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tool-pill{padding:11px 8px;border-radius:12px;background:#ffffff07;border:1px solid #ffffff0d;text-align:center}.tool-pill b{display:block;font-size:10px}.tool-pill small{display:block;color:#8294af;font-size:8px;margin-top:4px}.float-chip{position:absolute;padding:12px 14px;border:1px solid #9dbbe52c;border-radius:14px;background:#12223aee;box-shadow:var(--shadow);display:flex;align-items:center;gap:9px;font-size:10px;color:#d9e8fb;backdrop-filter:blur(12px)}.float-chip svg{width:17px;color:var(--cyan)}.chip-one{top:52px;right:-3px}.chip-two{bottom:55px;left:-8px}
-.section{padding:55px 0}.section-head{text-align:center;max-width:620px;margin:0 auto 30px}.section-head .eyebrow{margin-bottom:14px}.section-head h2{font-size:clamp(26px,3vw,38px);letter-spacing:-1.4px;margin:0 0 10px}.section-head p{color:var(--muted);font-size:12px;line-height:1.7;margin:0}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#14233a9c,#0d1829b8);padding:22px;min-height:190px;transition:.25s}.feature:hover{transform:translateY(-4px);border-color:#4bd9e855;background:#14263d}.feature-icon{width:42px;height:42px;border-radius:13px;background:#4bd9e815;color:var(--cyan);display:grid;place-items:center;margin-bottom:19px}.feature-icon svg{width:21px}.feature h3{font-size:14px;margin:0 0 8px}.feature p{font-size:11px;line-height:1.7;color:var(--muted);margin:0}.cta{margin:45px 0 70px;padding:35px;border-radius:22px;border:1px solid #4bd9e82d;background:radial-gradient(ellipse at 90% 0%,#315b7b66,transparent 45%),linear-gradient(120deg,#142b42,#101a2d);display:flex;align-items:center;justify-content:space-between;gap:20px}.cta h2{font-size:23px;letter-spacing:-.7px;margin:0 0 8px}.cta p{font-size:11px;color:#9aabc3;margin:0}.footer{border-top:1px solid var(--line);padding:25px 0 35px;display:flex;align-items:center;justify-content:space-between;color:#71829b;font-size:10px}.footer-links{display:flex;gap:20px}
-.modal-backdrop{position:fixed;inset:0;background:#020711bd;backdrop-filter:blur(9px);z-index:30;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex;animation:fade .18s ease}.modal{width:min(100%,450px);max-height:min(88vh,760px);overflow:auto;border:1px solid #8ab4df30;border-radius:21px;background:linear-gradient(145deg,#14243b,#0b1525);box-shadow:0 35px 100px #000b;animation:rise .22s ease}.modal-head{padding:21px 22px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.modal-head h2{font-size:16px;margin:0}.close{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:#ffffff08;color:#b8c7dc;font-size:18px}.modal-body{padding:21px 22px 23px}.modal-body>p{font-size:11px;color:var(--muted);line-height:1.65;margin:0 0 18px}.field{margin-bottom:14px}.field label{display:block;font-size:10px;color:#aab9ce;margin-bottom:7px}.input-wrap{display:flex;align-items:center;border:1px solid var(--line);border-radius:11px;background:#091525;padding:0 12px}.input-wrap:focus-within{border-color:#4bd9e87a;box-shadow:0 0 0 3px #4bd9e812}.input-wrap input,.input-wrap select{width:100%;min-width:0;padding:12px 0;background:transparent;border:0;outline:0;color:var(--text);font-size:12px}.input-wrap select option{background:#101a2b}.input-wrap button{border:0;background:none;color:var(--cyan);font-size:10px;padding:7px}.remember{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10px;color:var(--muted);margin:3px 0 17px}.remember label{display:flex;align-items:center;gap:7px}.remember input,.setting-row input{accent-color:var(--cyan)}.text-link{color:var(--cyan);font-size:10px;font-weight:700}.full{width:100%}.modal-note{text-align:center!important;font-size:9px!important;margin:14px 0 0!important}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #ffffff0d}.setting-row:last-child{border:0}.setting-row b{display:block;font-size:11px}.setting-row small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.setting-row select{background:#0b1728;color:#dce9fb;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:10px}.switch{width:39px;height:22px;position:relative;flex:none}.switch input{opacity:0;width:0;height:0}.switch span{position:absolute;inset:0;border-radius:99px;background:#33445c;transition:.2s}.switch span:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;border-radius:50%;background:#dce7f5;transition:.2s}.switch input:checked+span{background:#268c9b}.switch input:checked+span:before{transform:translateX(17px);background:white}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#152943;border:1px solid #4bd9e855;color:#eaf7ff;padding:12px 16px;border-radius:12px;font-size:11px;z-index:50;box-shadow:var(--shadow);transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
-@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes rise{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}@media(prefers-reduced-motion:no-preference){.core-card{animation:float 7s ease-in-out infinite}@keyframes float{0%,100%{transform:translateY(0) rotateY(-7deg) rotateX(3deg)}50%{transform:translateY(-9px) rotateY(-5deg) rotateX(2deg)}}}
-body.light{color-scheme:light;--bg:#f2f6fc;--panel:#fff;--panel2:#eaf0f8;--line:rgba(36,65,105,.15);--text:#13233b;--muted:#60718b;background:radial-gradient(ellipse at 72% -15%,#c9e5f8 0,transparent 38%),#f2f6fc;color:var(--text)}body.light .topbar{border-color:var(--line)}body.light .nav{color:#52647e}body.light .feature,body.light .core-card,body.light .float-chip,body.light .cta,body.light .modal{background:linear-gradient(145deg,#fff,#edf3fa);color:#13233b}body.light .core-sub,body.light .feature p,body.light .cta p{color:#60718b}body.light .tool-pill{background:#edf3fa;border-color:#dce5f0}body.light .modal-head,body.light .setting-row{border-color:var(--line)}body.light .input-wrap{background:#f4f7fb}body.light .input-wrap input,body.light .input-wrap select{color:#13233b}body.light .input-wrap select option{background:#fff}body.light .modal-body>p{color:#60718b}body.light .btn:not(.primary){color:#20334e;background:#edf3fa}body.light .icon-btn{background:#fff;color:#354c6a}
-@media(max-width:850px){.shell{padding:0 20px}.nav{gap:17px}.hero{gap:20px;padding:65px 0;min-height:570px}.hero h1{font-size:clamp(39px,6vw,57px)}.visual{min-height:370px}.core-card{max-width:340px}.orbit{width:315px;height:315px}.orbit.two{width:380px;height:380px}.chip-one{right:-5px}.chip-two{left:-2px}}
-@media(max-width:650px){.shell{padding:72px 17px 0}.topbar{height:72px;padding:0 17px}.brand-mark{height:39px;width:39px;border-radius:12px}.brand-mark:after{border-radius:11px}.brand-mark svg{width:28px;height:28px}.brand-name{font-size:19px;letter-spacing:1.7px}.brand-name small{font-size:7px;letter-spacing:2.6px;margin-top:5px}.nav{display:none}.menu-btn{display:grid}.actions .sign-in{padding:10px 13px}.hero{grid-template-columns:1fr;padding:58px 0 35px;gap:20px}.hero h1{font-size:clamp(43px,11vw,60px);letter-spacing:-2.6px}.hero-copy{font-size:13px}.visual{min-height:360px;margin:0 -5px}.core-card{width:min(88%,350px);padding:20px}.orbit{width:290px;height:290px}.orbit.two{width:350px;height:350px}.chip-one{top:26px;right:0}.chip-two{bottom:30px;left:0}.features{grid-template-columns:1fr;gap:10px}.feature{min-height:auto;padding:19px}.section{padding:42px 0}.cta{padding:25px;align-items:flex-start;flex-direction:column;margin:25px 0 45px}.cta h2{font-size:20px}.footer{align-items:flex-start;gap:15px;flex-direction:column}.footer-links{gap:15px}.trustline{margin-top:25px}.menu-panel{display:none;position:absolute;top:69px;left:0;right:0;padding:12px 18px 18px;background:#0d192b;border-bottom:1px solid var(--line);z-index:8}.menu-panel.show{display:grid;gap:0}.menu-panel a{padding:13px 5px;color:#b8c7dc;font-size:12px;border-bottom:1px solid #ffffff0b}.menu-panel a:last-child{border:0}}
-@media(max-width:380px){.actions{gap:6px}.actions .icon-btn{width:37px;height:37px}.actions .sign-in{font-size:10px;padding:9px 10px}.hero h1{font-size:41px}.visual{min-height:325px}.core-card{padding:16px}.orbit{width:260px;height:260px}.orbit.two{width:315px;height:315px}.float-chip{font-size:9px;padding:10px}}
+:root{--bg:#080d18;--panel:#101a2b;--line:rgba(154,180,220,.13);--muted:#8795ad;--text:#edf4ff;--cyan:#48d9e8;--blue:#638bff;--green:#4be0b1}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 0%,rgba(47,92,173,.2),transparent 42%),linear-gradient(145deg,#080d18,#0a1221 58%,#080d18);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:linear-gradient(rgba(140,170,220,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(140,170,220,.055) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+.shell{position:relative;max-width:1180px;margin:auto;padding:26px 28px 36px}.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;margin:-26px -28px 0;padding:18px 28px;background:rgba(8,13,24,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:800;letter-spacing:.3px}.brand-mark{width:37px;height:37px;border-radius:50%;background:linear-gradient(135deg,#4ce2e9,#537dff);display:grid;place-items:center;box-shadow:0 7px 25px #3e9ee64a;overflow:hidden}.brand-mark svg{width:22px}.brand span span{color:var(--cyan)}
+.status{display:flex;align-items:center;gap:9px;border:1px solid rgba(255,183,92,.23);background:rgba(255,183,92,.07);padding:9px 13px;border-radius:30px;color:#ffc77f;font-size:11px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase}.dot{width:7px;height:7px;background:#ffb85e;border-radius:50%;box-shadow:0 0 12px #ffb85e;animation:pulse 1.7s infinite}
+main{display:grid;grid-template-columns:1.12fr .88fr;gap:55px;align-items:center;padding:68px 0 54px;min-height:560px}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--cyan);font-size:11px;letter-spacing:2.1px;text-transform:uppercase;font-weight:800}.eyebrow:before{content:"";width:25px;height:1px;background:var(--cyan)}
+h1{font-size:clamp(42px,6vw,68px);line-height:1.03;letter-spacing:-3.5px;margin:22px 0 20px;max-width:650px}h1 em{font-style:normal;background:linear-gradient(90deg,#53dfe9,#7393ff);background-clip:text;color:transparent}
+.lead{max-width:550px;color:#a7b5cb;font-size:15px;line-height:1.85;margin:0}.maintenance-card{margin-top:30px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(130deg,rgba(25,43,69,.72),rgba(14,24,41,.58));max-width:490px;display:flex;gap:14px;align-items:flex-start}.info-icon{width:36px;height:36px;flex:none;border-radius:11px;background:#4cd9e91a;color:var(--cyan);display:grid;place-items:center}.maintenance-card strong{display:block;font-size:13px;margin:1px 0 5px}.maintenance-card p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.btn{border:1px solid var(--line);border-radius:11px;padding:12px 17px;color:var(--text);font-weight:700;font-size:12px;background:#152238;cursor:pointer;transition:.25s}.btn.primary{border:0;background:linear-gradient(100deg,#36cbdc,#5d82ff);color:#06101c;box-shadow:0 8px 24px #3a9be833}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}.btn:active{transform:scale(.98)}
+.visual{position:relative;min-height:410px;display:grid;place-items:center}.orb{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(75,220,233,.2),rgba(66,103,202,.09) 42%,transparent 70%);filter:blur(2px)}.ring{position:absolute;border:1px solid rgba(91,185,231,.2);border-radius:50%;transform:rotate(-25deg)}.ring.one{width:330px;height:190px}.ring.two{width:360px;height:220px;transform:rotate(55deg);border-color:rgba(101,133,255,.2)}.ring.three{width:280px;height:280px;border-style:dashed;border-color:rgba(89,215,229,.22);animation:spin 34s linear infinite}.core{position:relative;width:178px;height:178px;border-radius:38px;display:grid;place-items:center;background:linear-gradient(145deg,#1a3851,#111c36 65%,#17264b);border:1px solid rgba(112,211,239,.35);box-shadow:0 0 75px #3b9dd12b,inset 0 0 35px #55d8e51a;transform:rotate(-8deg)}.core svg{width:90px;filter:drop-shadow(0 0 18px #51d8e8aa);transform:rotate(8deg)}.orbit-dot{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 20px var(--cyan)}.orbit-dot.a{top:69px;right:65px}.orbit-dot.b{bottom:68px;left:58px;background:#7895ff;box-shadow:0 0 18px #7895ff}
+.floating{position:absolute;border:1px solid var(--line);background:rgba(14,25,43,.88);backdrop-filter:blur(12px);border-radius:13px;padding:12px 14px;box-shadow:0 15px 35px #0003}.float-top{top:36px;left:0}.float-bottom{right:-2px;bottom:45px}.float-label{font-size:9px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase}.float-value{font-size:13px;font-weight:800;margin-top:6px}.float-value .up{color:var(--green);font-size:10px;margin-left:5px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;border-top:1px solid var(--line);padding-top:23px}.metric{padding:16px 17px;border:1px solid var(--line);border-radius:14px;background:rgba(16,26,43,.55)}.metric label{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}.metric strong{display:block;margin-top:8px;font-size:16px;letter-spacing:.1px}.metric small{display:block;margin-top:5px;color:#71829c;font-size:10px}
+footer{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-top:32px;color:#6f7e96;font-size:10px;border-top:1px solid var(--line);padding-top:20px}.footer-links{display:flex;gap:18px}.footer-links a{color:#8c9bb1;text-decoration:none}.footer-links a:hover{color:var(--cyan)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 17px;border:1px solid #4cd9e944;background:#10243a;color:#dffaff;border-radius:12px;font-size:12px;box-shadow:0 10px 35px #0006;transition:.3s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px #ffb85e}}@keyframes spin{to{transform:rotate(335deg)}}
+@media(max-width:760px){.shell{padding:17px 18px 28px}.topbar{margin:-17px -18px 0;padding:15px 18px 16px}.brand{font-size:17px}.status{font-size:9px;padding:8px 10px;letter-spacing:.7px}main{grid-template-columns:1fr;gap:8px;padding:52px 0 34px;min-height:0}.visual{min-height:330px;grid-row:1}.copy{grid-row:2}h1{letter-spacing:-2.3px;font-size:clamp(42px,12vw,58px);margin-top:17px}.lead{font-size:14px}.orb{width:280px;height:280px}.ring.one{width:280px;height:160px}.ring.two{width:300px;height:185px}.ring.three{width:245px;height:245px}.core{width:145px;height:145px;border-radius:32px}.core svg{width:76px}.float-top{top:15px;left:0}.float-bottom{right:0;bottom:20px}.metrics{grid-template-columns:1fr;gap:9px}.metric{display:flex;align-items:center;justify-content:space-between;padding:13px 15px}.metric strong{margin:0}.metric small{display:none}footer{align-items:flex-start;flex-direction:column}.footer-links{gap:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 
-.auth-error{display:none;margin:0 0 13px;padding:10px 12px;border:1px solid #ff647455;border-radius:10px;background:#ff647414;color:#ff9aa5;font-size:11px;line-height:1.45}.auth-error.show{display:block;animation:fade .2s ease}.auth-shake{animation:authShake .38s ease}@keyframes authShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}.auth-submit{position:relative;display:flex;align-items:center;justify-content:center;gap:9px}.auth-submit:disabled{opacity:.82;cursor:wait}.auth-spinner{width:15px;height:15px;border:2px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:authSpin .7s linear infinite}@keyframes authSpin{to{transform:rotate(360deg)}}.auth-success{display:none;text-align:center;padding:18px 0 8px;color:var(--text)}.auth-success.show{display:block;animation:rise .25s ease}.auth-success .auth-spinner{width:27px;height:27px;margin:0 auto 13px;border-width:3px;border-color:#4bd9e855;border-top-color:#4bd9e8}.remember input{cursor:pointer}
+.progress-card{max-width:490px;margin-top:18px;padding:18px 20px;border:1px solid rgba(72,217,232,.2);border-radius:16px;background:linear-gradient(130deg,rgba(20,42,65,.82),rgba(14,24,41,.72));}
+.progress-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}
+.progress-heading strong{font-size:12px;letter-spacing:.2px}
+.progress-percent{font-size:14px;font-weight:800;color:var(--cyan);font-variant-numeric:tabular-nums}
+.progress-track{height:9px;overflow:hidden;border-radius:20px;background:#26364d;box-shadow:inset 0 1px 3px #0008}
+.progress-fill{height:100%;width:0%;border-radius:inherit;background:linear-gradient(90deg,#36cbdc,#638bff);box-shadow:0 0 16px #48d9e866;transition:width .7s ease}
+.progress-meta{display:flex;justify-content:space-between;gap:12px;margin-top:10px;color:var(--muted);font-size:10px}
+.progress-complete{border-color:rgba(75,224,177,.3);background:linear-gradient(130deg,rgba(20,61,57,.55),rgba(14,31,41,.75))}
+.progress-complete .progress-percent{color:var(--green)}
+.progress-complete .progress-fill{background:linear-gradient(90deg,#35c99b,#73edbd);box-shadow:0 0 16px #4be0b166}
+.completion-note{display:none;margin-top:13px;padding-top:12px;border-top:1px solid rgba(75,224,177,.2);color:#b8ead9;font-size:12px;line-height:1.65}
+.progress-complete .completion-note{display:block}
+.account-progress-card{border-color:rgba(99,139,255,.25);background:linear-gradient(130deg,rgba(29,39,75,.72),rgba(14,24,41,.76))}
+.account-progress-card .progress-fill{background:linear-gradient(90deg,#638bff,#9b83ff);box-shadow:0 0 16px #8292ff66}
+.account-progress-card.progress-complete{border-color:rgba(75,224,177,.3);background:linear-gradient(130deg,rgba(20,61,57,.55),rgba(14,31,41,.75))}
+.account-progress-card.progress-complete .progress-fill{background:linear-gradient(90deg,#35c99b,#73edbd)}
+.account-progress-card.progress-complete .progress-percent{color:var(--green)}
+@media(prefers-reduced-motion:reduce){.progress-fill{transition:none}}
 
 
-/* Obscure credential text while keeping both fields fully usable. */
-#tagId,#pin{
-  color:transparent !important;
-  -webkit-text-fill-color:transparent;
-  text-shadow:0 0 7px rgba(238,245,255,.95);
-  caret-color:var(--cyan);
-}
-#tagId::placeholder,#pin::placeholder{
-  color:transparent !important;
-  -webkit-text-fill-color:transparent;
-  text-shadow:0 0 7px rgba(139,155,180,.95);
-}
+.diagnostics-card{max-width:490px;margin-top:14px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:rgba(16,26,43,.72)}
+.diag-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:7px}
+.diag-head strong{font-size:13px}
+.diag-session{font-size:9px;color:var(--muted);letter-spacing:.6px;text-transform:uppercase;margin-top:5px}
+.diag-live{font-size:9px;font-weight:800;letter-spacing:.8px;color:#ffc77f;border:1px solid rgba(255,183,92,.25);background:rgba(255,183,92,.07);padding:6px 8px;border-radius:20px;white-space:nowrap}
+.diag-intro{font-size:11px;color:var(--muted);line-height:1.6;margin:10px 0 13px}
+.diag-list{display:grid;gap:0}
+.diag-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.diag-name{font-size:11px;font-weight:650}
+.diag-detail{font-size:9px;color:var(--muted);margin-top:3px}
+.diag-state{font-size:9px;font-weight:750;color:#a9b8ce;text-align:right;white-space:nowrap}
+.diag-state.checking{color:var(--cyan)}
+.diag-state.ready{color:var(--green)}
+.diag-foot{font-size:10px;color:#8192aa;line-height:1.6;margin:12px 0 0;padding-top:11px;border-top:1px solid var(--line)}
+.diag-foot strong{color:#c7d5e8}
+
+
+#clockGate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,rgba(47,92,173,.2),transparent 48%),#080d18}
+.clock-gate-card{width:min(100%,440px);padding:28px;border:1px solid rgba(72,217,232,.24);border-radius:18px;background:linear-gradient(145deg,#13243a,#0d1728);box-shadow:0 24px 80px #0008;text-align:center}
+.clock-gate-mark{width:48px;height:48px;margin:0 auto 17px;border-radius:50%;display:grid;place-items:center;color:#071321;background:linear-gradient(135deg,#4ce2e9,#537dff);font-size:22px;font-weight:900}
+.clock-gate-card h2{margin:0 0 9px;font-size:20px;color:#edf4ff}
+.clock-gate-card p{margin:0;color:#a7b5cb;font-size:13px;line-height:1.7}
+.clock-gate-card button{margin-top:19px;border:0;border-radius:10px;padding:11px 18px;background:linear-gradient(100deg,#36cbdc,#5d82ff);color:#06101c;font-weight:800;cursor:pointer}
+.clock-gate-error{color:#ffc77f!important;margin-top:10px!important}
+body.clock-gated .shell{visibility:hidden}
+#clockGate[hidden]{display:none}
 </style>
-
-<style>
-.tool-library{margin-top:54px;padding-top:34px;border-top:1px solid var(--line)}
-.tool-library-head{margin-bottom:22px}
-.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.tool-card{position:relative;min-height:245px;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(20,34,57,.92),rgba(13,23,39,.88));overflow:hidden}
-.tool-number{position:absolute;right:18px;top:16px;color:var(--muted);font-size:12px;letter-spacing:.12em}
-.tool-symbol{display:grid;place-items:center;width:42px;height:42px;margin-bottom:18px;border-radius:13px;background:rgba(75,217,232,.1);color:var(--cyan);font-size:25px}
-.tool-card h3{margin:0 0 9px;font-size:18px;color:var(--text)}
-.tool-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
-.tool-type{display:inline-block;margin-top:17px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--cyan);font-size:11px;letter-spacing:.04em}
-.tool-disclaimer{margin:18px 2px 0;color:var(--muted);font-size:12px;line-height:1.6}
-.about-section{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:start;padding:76px 0 20px;scroll-margin-top:28px}
-.about-copy h2{max-width:650px;margin:12px 0 18px;font-size:clamp(28px,4vw,42px);line-height:1.12;color:var(--text)}
-.about-copy p{max-width:720px;color:var(--muted);font-size:15px;line-height:1.8}
-.about-copy .btn{margin-top:12px}
-.about-points{display:grid;gap:12px}
-.about-points article{padding:20px;border:1px solid var(--line);border-radius:17px;background:var(--panel)}
-.about-points b{color:var(--cyan);font-size:11px;letter-spacing:.1em}
-.about-points h3{margin:9px 0 6px;color:var(--text);font-size:17px}
-.about-points p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
-@media(max-width:850px){.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-section{grid-template-columns:1fr;gap:22px}}
-@media(max-width:560px){.tool-grid{grid-template-columns:1fr}.tool-card{min-height:0}.about-section{padding-top:54px}}
-body.light .tool-card,body.light .about-points article{background:#fff}
-</style>
-
 </head>
-<body>
+<body class="clock-gated">
+<div id="clockGate" role="status" aria-live="polite">
+  <div class="clock-gate-card">
+    <div class="clock-gate-mark">V</div>
+    <h2 id="clockGateTitle">Synchronizing schedule time</h2>
+    <p id="clockGateMessage">Connecting to the hosting server to obtain the current time, then converting it to the configured China schedule timezone.</p>
+    <p id="clockGateError" class="clock-gate-error" hidden></p>
+    <button id="clockGateRetry" type="button" hidden>Try again</button>
+  </div>
+</div>
 <div class="shell">
 <header class="topbar">
-  <a class="brand" href="#home" aria-label="CARDRO home">
-    <span class="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 40 40" fill="none">
-        <path d="M20 3.8 34.2 12v16L20 36.2 5.8 28V12L20 3.8Z" stroke="currentColor" stroke-width="1.5" opacity=".55"/>
-        <path d="M25.8 13.2a9.1 9.1 0 1 0 0 13.6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-        <path d="M22.2 13.2h8.1M22.2 26.8h8.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-      </svg>
-    </span>
-    <span class="brand-name">CARDRO<span class="brand-dot">.</span><small>CRYPTO TOOLS</small></span>
-  </a>
-  <nav class="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#tools">Platform tools</a><a href="#about">About</a></nav>
-  <div class="actions">
-    <button class="icon-btn" id="settingsBtn" aria-label="Open settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4L5.3 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1L9 7.4h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 2Z"/></svg></button>
-    <button class="btn primary sign-in" id="signInBtn">Sign in <span aria-hidden="true">↗</span></button>
-    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  </div>
+  <div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#071321" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="m7.8 12.2 2.8 2.8 5.8-6"/></svg></div><span>VAULT<span>X</span></span></div>
+  <div class="status"><i class="dot"></i> System maintenance</div>
 </header>
-<nav class="menu-panel" id="menuPanel" aria-label="Mobile navigation"><a href="#home">Home</a><a href="#tools">Platform tools</a><a href="#about">About VaultX</a></nav>
-<main id="home">
-<section class="hero">
-  <div>
-    <div class="eyebrow"><span class="pulse"></span> Your crypto workspace</div>
-    <h1>Make sense of crypto. <span>Move with clarity.</span></h1>
-    <p class="hero-copy">Welcome to VaultX — a modern space for exploring digital assets, understanding the crypto landscape and accessing useful tools through one clean, secure-minded experience.</p>
-    <div class="hero-actions"><button class="btn primary" id="heroSignIn">Sign in to your account <span aria-hidden="true">↗</span></button><a class="btn ghost" href="#tools">Explore platform</a></div>
-    <div class="trustline"><span class="trust-icons"><i>₿</i><i>◆</i><i>◎</i></span><span>A clearer starting point for your digital asset journey</span></div>
-  </div>
-  <div class="visual" aria-label="Decorative digital asset technology illustration">
-    <div class="orb"></div><div class="orbit"></div><div class="orbit two"></div>
-    <div class="core-card">
-      <div class="core-head"><span class="core-label">VaultX ecosystem</span><span class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span></div>
-      <div class="core-title">Your crypto command center</div><div class="core-sub">A connected set of tools for a more informed experience</div>
-      <div class="sparkline"><svg viewBox="0 0 340 105" preserveAspectRatio="none"><defs><linearGradient id="lineFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4bd9e8" stop-opacity=".28"/><stop offset="1" stop-color="#4bd9e8" stop-opacity="0"/></linearGradient></defs><path d="M0 78 C24 74 28 58 49 64 S80 77 100 53 S132 60 151 44 S179 51 198 34 S230 49 248 27 S281 38 300 19 S324 22 340 8 V105 H0Z" fill="url(#lineFill)"/><path d="M0 78 C24 74 28 58 49 64 S80 77 100 53 S132 60 151 44 S179 51 198 34 S230 49 248 27 S281 38 300 19 S324 22 340 8" fill="none" stroke="#58dce8" stroke-width="2.5" stroke-linecap="round"/><circle cx="340" cy="8" r="4" fill="#a1f3f2" stroke="#17374a" stroke-width="3"/></svg></div>
-      <div class="tool-pills"><div class="tool-pill"><b>Discover</b><small>Explore assets</small></div><div class="tool-pill"><b>Learn</b><small>Build knowledge</small></div><div class="tool-pill"><b>Manage</b><small>Personalize tools</small></div></div>
+<main>
+  <section class="copy">
+    <div class="eyebrow">Platform upgrade in progress</div>
+    <h1>We’ll be back<br><em>stronger than ever.</em></h1>
+    <p class="lead">Our platform is currently undergoing scheduled maintenance as we deploy infrastructure upgrades and security enhancements. General maintenance runs daily from 3:20 PM to 4:00 PM. Individual account maintenance begins 1 hour after general maintenance starts, at 4:20 PM, and runs for 45 minutes.</p>
+    <div class="maintenance-card">
+      <div class="info-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <div><strong>What’s happening?</strong><p>We’re improving platform performance, strengthening security systems, and preparing new features. Trading and account services may be temporarily unavailable.</p></div>
     </div>
-    <div class="float-chip chip-one"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg> Digital asset insights</div>
-    <div class="float-chip chip-two"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> Designed around clarity</div>
-  </div>
-</section>
-<section class="section" id="tools">
-  <div class="section-head"><div class="eyebrow">One platform, useful tools</div><h2>Everything starts with a clearer view.</h2><p>VaultX brings helpful crypto resources together in a simple, focused interface. No trading screens or account balances — just a welcoming place to explore.</p></div>
-  <div class="features">
-    <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 7v8M8 11h6"/></svg></div><h3>Explore the crypto space</h3><p>Find your way around digital asset concepts and discover the wider crypto ecosystem.</p></article>
-    <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h7"/></svg></div><h3>Learn with confidence</h3><p>Access a clean starting point for learning terminology, tools and digital asset basics.</p></article>
-    <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div><h3>Your space, your settings</h3><p>Adjust the look and feel of the platform to suit your preferences and browsing style.</p></article>
-  </div>
-  <div class="tool-library">
-    <div class="section-head tool-library-head"><div class="eyebrow">Explore the toolkit</div><h2>Five useful crypto tools</h2><p>A quick guide to common tools used to research, understand and keep track of digital assets.</p></div>
-    <div class="tool-grid">
-      <article class="tool-card"><div class="tool-number">01</div><div class="tool-symbol">⌁</div><h3>Market Price Tracker</h3><p>Review the latest available prices and market movements for digital assets. Use it to follow price changes and compare how assets move over time.</p><span class="tool-type">Market research</span></article>
-      <article class="tool-card"><div class="tool-number">02</div><div class="tool-symbol">⇄</div><h3>Crypto Converter</h3><p>Understand the equivalent value between different cryptocurrencies or between a cryptocurrency and a traditional currency using a chosen exchange rate.</p><span class="tool-type">Value conversion</span></article>
-      <article class="tool-card"><div class="tool-number">03</div><div class="tool-symbol">◫</div><h3>Portfolio Tracker</h3><p>Organize a personal overview of digital asset holdings, quantities and estimated values in one place. A tracker helps you monitor allocation and changes.</p><span class="tool-type">Portfolio overview</span></article>
-      <article class="tool-card"><div class="tool-number">04</div><div class="tool-symbol">⌕</div><h3>Blockchain Explorer</h3><p>Look up public blockchain information such as wallet addresses, transaction hashes, block numbers and transaction confirmations.</p><span class="tool-type">On-chain research</span></article>
-      <article class="tool-card"><div class="tool-number">05</div><div class="tool-symbol">▤</div><h3>Crypto Glossary</h3><p>Learn the meaning of common crypto terms including blockchain, wallet, private key, gas fee, token, exchange and decentralized finance.</p><span class="tool-type">Learning resource</span></article>
+    <div class="progress-card" id="progressCard" aria-label="Maintenance progress">
+      <div class="progress-heading"><strong id="progressTitle">General maintenance · 3:20 PM–4:00 PM</strong><span class="progress-percent" id="progressPercent">0%</span></div>
+      <div class="progress-track" role="progressbar" aria-label="Maintenance progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-meta"><span id="progressStatus">General maintenance starting…</span><span id="progressEta">Running automatically</span></div>
+      <div class="completion-note" id="completionNote">Maintenance sequence completed successfully. The scheduled upgrade steps have reached 100%. The general maintenance window runs daily from 3:20 PM to 4:00 PM. It does not verify live platform availability.</div>
     </div>
-    <p class="tool-disclaimer">These descriptions introduce common tool categories. This welcome page is an informational demonstration and does not itself provide live market data, transaction services or investment advice.</p>
-  </div>
-</section>
-<section class="about-section" id="about">
-  <div class="about-copy"><div class="eyebrow">About VaultX</div><h2>A clearer place to explore the crypto world.</h2><p>VaultX is presented as a simple digital-asset information and tools hub. It brings together introductory resources and descriptions of useful crypto tools so visitors can become more familiar with the digital asset ecosystem.</p><p>The experience is designed around clarity: explore key concepts, understand what different tools are for, and adjust the interface to your preferred browsing style.</p><p>VaultX is a demonstration interface. It does not represent a bank, exchange, wallet custodian or regulated investment service. Always verify information with trusted sources and protect your passwords, PINs and private keys.</p><button class="btn primary" id="ctaSignIn">Get started <span aria-hidden="true">↗</span></button></div>
-  <div class="about-points"><article><b>01 / Explore</b><h3>Discover the ecosystem</h3><p>Get familiar with digital asset concepts and the wider crypto landscape.</p></article><article><b>02 / Understand</b><h3>Learn the tools</h3><p>See what common research, tracking and learning tools are designed to do.</p></article><article><b>03 / Stay mindful</b><h3>Browse responsibly</h3><p>Make informed decisions, verify sources and keep account credentials secure.</p></article></div>
-</section>
+
+
+    <div class="progress-card account-progress-card" id="accountProgressCard" aria-label="Individual account maintenance progress">
+      <div class="progress-heading"><strong id="accountProgressTitle">Individual account maintenance</strong><span class="progress-percent" id="accountProgressPercent">0%</span></div>
+      <div class="progress-track" role="progressbar" aria-label="Individual account maintenance progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="accountProgressBar">
+        <div class="progress-fill" id="accountProgressFill"></div>
+      </div>
+      <div class="progress-meta"><span id="accountProgressStatus">Waiting for the account maintenance window…</span><span id="accountProgressEta">Starts in 60:00</span></div>
+      <div class="completion-note" id="accountCompletionNote">The 45-minute individual account maintenance timeline has completed. Actual account readiness must be confirmed by the authenticated account service.</div>
+    </div>
+
+    <section class="diagnostics-card" id="accountDiagnostics" aria-labelledby="diagTitle">
+      <div class="diag-head">
+        <div>
+          <strong id="diagTitle">Individual account diagnostics</strong>
+          <div class="diag-session">Scope: current browser session</div>
+        </div>
+        <span class="diag-live" id="diagOverall">SERVER CHECK PENDING</span>
+      </div>
+      <p class="diag-intro">Maintenance-related account check stages are shown below. These indicators track the page's maintenance sequence only; they do not inspect private account records.</p>
+      <div class="diag-list">
+        <div class="diag-row" data-diag="session"><div><div class="diag-name">Account session</div><div class="diag-detail">Authentication and session integrity</div></div><span class="diag-state">Waiting</span></div>
+        <div class="diag-row" data-diag="profile"><div><div class="diag-name">Profile information</div><div class="diag-detail">Profile and preference service</div></div><span class="diag-state">Waiting</span></div>
+        <div class="diag-row" data-diag="security"><div><div class="diag-name">Security controls</div><div class="diag-detail">Security settings and protection services</div></div><span class="diag-state">Waiting</span></div>
+        <div class="diag-row" data-diag="wallet"><div><div class="diag-name">Wallet and balances</div><div class="diag-detail">Account ledger and balance service</div></div><span class="diag-state">Waiting</span></div>
+        <div class="diag-row" data-diag="activity"><div><div class="diag-name">Transaction activity</div><div class="diag-detail">Transaction history and activity records</div></div><span class="diag-state">Waiting</span></div>
+      </div>
+      <p class="diag-foot" id="diagFoot"><strong>Live verification unavailable:</strong> connect this page to your authenticated account API to retrieve real, account-specific diagnostic results.</p>
+    </section>
+
+    <div class="actions">
+      <button class="btn primary" id="refreshBtn">Check again <span aria-hidden="true">↗</span></button>
+      <button class="btn" id="statusBtn">View service status</button>
+    </div>
+  </section>
+  <section class="visual" aria-label="Abstract digital security illustration">
+    <div class="orb"></div><div class="ring one"></div><div class="ring two"></div><div class="ring three"></div>
+    <div class="core"><svg viewBox="0 0 100 100" fill="none"><path d="M50 8 81 21v25c0 22-13 37-31 46C32 83 19 68 19 46V21L50 8Z" stroke="#55dce8" stroke-width="3"/><path d="M50 25 68 33v14c0 14-7 24-18 31-11-7-18-17-18-31V33l18-8Z" fill="#4bd8e8" fill-opacity=".12" stroke="#83eff3" stroke-width="2"/><path d="m40 50 7 7 14-16" stroke="#a8fbff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="orbit-dot a"></div><div class="orbit-dot b"></div>
+    <div class="floating float-top"><div class="float-label">Security protocols</div><div class="float-value">Protected <span class="up">● ACTIVE</span></div></div>
+    <div class="floating float-bottom"><div class="float-label">Network status</div><div class="float-value">Upgrade in progress</div></div>
+  </section>
 </main>
-<footer class="footer"><span>© <span id="year"></span> VaultX. Digital asset tools demonstration.</span><div class="footer-links"><a href="#home">Home</a><a href="#tools">Platform tools</a><button id="footerSettings" class="text-link" style="background:none;border:0">Settings</button></div></footer>
-</div>
-<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <section class="modal"><header class="modal-head"><h2 id="modalTitle">Sign in</h2><button class="close" id="modalClose" aria-label="Close">×</button></header><div class="modal-body" id="modalBody"></div></section>
+<section class="metrics" aria-label="Maintenance information">
+  <div class="metric"><div><label>Maintenance mode</label><small>Platform availability</small></div><strong>Active</strong></div>
+  <div class="metric"><div><label>Account security</label><small>Protection systems</small></div><strong style="color:var(--green)">Operational</strong></div>
+  <div class="metric"><div><label>Next update</label><small>Service announcement</small></div><strong>Coming soon</strong></div>
+</section>
+<footer><div>© <span id="year"></span> VaultX. Maintenance schedule interface.</div><nav class="footer-links"><a href="#" id="supportLink">Support</a><a href="#" id="statusLink">System status</a><a href="#" id="privacyLink">Privacy</a></nav></footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const $=id=>document.getElementById(id);
+document.getElementById('year').textContent='2026';
+
 let toastTimer;
-function toast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2600)}
-function openModal(title,content){$('modalTitle').textContent=title;$('modalBody').innerHTML=content;$('modalBackdrop').classList.add('show');document.body.style.overflow='hidden'}
-function closeModal(){$('modalBackdrop').classList.remove('show');document.body.style.overflow=''}
-function signIn(){openModal('Sign in to VaultX',`
-<p>Enter your TAG ID and PIN to continue.</p>
-<form id="signInForm">
-<div class="auth-error" id="authError" role="alert" aria-live="polite"></div>
-<div class="field"><label for="tagId">TAG ID</label><div class="input-wrap"><input id="tagId" type="text" placeholder="Enter your TAG ID" autocomplete="username" required></div></div>
-<div class="field"><label for="pin">PIN</label><div class="input-wrap"><input id="pin" type="password" placeholder="Enter your PIN" autocomplete="current-password" required><button type="button" id="togglePassword">Show</button></div></div>
-<div class="remember"><label><input type="checkbox" id="remember"> Remember me</label><a href="#" class="text-link" id="forgot">Forgot PIN?</a></div>
-<button class="btn primary full auth-submit" id="signInSubmit" type="submit">Sign in securely</button>
-<div class="auth-success" id="authSuccess" role="status"><div class="auth-spinner"></div><b>Signing you in…</b><p class="modal-note">Your credentials are verified. Please wait.</p></div>
-</form>
-<p class="modal-note">New to VaultX? <a href="#" class="text-link" id="register">Create an account</a></p>`)}
-function settings(){openModal('Platform settings',`
-<p>Personalize the VaultX welcome experience. Your choices are saved in this browser on this device.</p>
-<div class="setting-row"><div><b>Appearance</b><small>Choose your preferred platform theme</small></div><select id="themeSelect"><option value="dark">Dark blue</option><option value="light">Light</option></select></div>
-<div class="setting-row"><div><b>Motion effects</b><small>Enable subtle interface animations</small></div><label class="switch"><input type="checkbox" id="motionToggle" checked><span></span></label></div>
-<div class="setting-row"><div><b>Compact navigation</b><small>Use a simplified mobile-style navigation menu</small></div><label class="switch"><input type="checkbox" id="compactToggle"><span></span></label></div>
-<div class="setting-row"><div><b>Interface notifications</b><small>Show helpful confirmation messages</small></div><label class="switch"><input type="checkbox" id="noticeToggle" checked><span></span></label></div>
-<div style="margin-top:18px"><button class="btn primary full" id="saveSettings">Save settings</button></div>`);
-$('themeSelect').value=document.body.classList.contains('light')?'light':'dark';
-$('motionToggle').checked=localStorage.getItem('vxMotion')!=='off';
-$('compactToggle').checked=localStorage.getItem('vxCompact')==='on';
-$('noticeToggle').checked=localStorage.getItem('vxNotices')!=='off';
+function notify(message){
+  const el=document.getElementById('toast');
+  el.textContent=message;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
 }
-function loadSettings(){try{if(localStorage.getItem('vxTheme')==='light')document.body.classList.add('light');if(localStorage.getItem('vxMotion')==='off')document.documentElement.classList.add('no-motion')}catch(e){}}
-loadSettings();
-$('year').textContent=new Date().getFullYear();
-['signInBtn','heroSignIn','ctaSignIn'].forEach(id=>$(id).addEventListener('click',signIn));
-$('settingsBtn').addEventListener('click',settings);$('footerSettings').addEventListener('click',settings);
-$('modalClose').addEventListener('click',closeModal);
-$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeModal()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();$('menuPanel').classList.remove('show')}});
-$('menuBtn').addEventListener('click',()=>$('menuPanel').classList.toggle('show'));
-$('menuPanel').addEventListener('click',e=>{if(e.target.closest('a'))$('menuPanel').classList.remove('show')});
-$('modalBody').addEventListener('click',e=>{
- if(e.target.id==='togglePassword'){let p=$('pin');p.type=p.type==='password'?'text':'password';e.target.textContent=p.type==='password'?'Show':'Hide'}
- if(e.target.id==='forgot'){e.preventDefault();toast('Password recovery requires an authentication service.')}
- if(e.target.id==='register'){e.preventDefault();toast('Account creation requires a connected registration service.')}
- if(e.target.id==='saveSettings'){
-  const theme=$('themeSelect').value;document.body.classList.toggle('light',theme==='light');
-  localStorage.setItem('vxTheme',theme);localStorage.setItem('vxMotion',$('motionToggle').checked?'on':'off');localStorage.setItem('vxCompact',$('compactToggle').checked?'on':'off');localStorage.setItem('vxNotices',$('noticeToggle').checked?'on':'off');
-  document.documentElement.classList.toggle('no-motion',!$('motionToggle').checked);
-  closeModal();toast('Your platform settings have been saved.');
- }
+
+// Schedule time is anchored to the hosting server's HTTP Date response.
+// No separate time API is used and the visitor's device clock is never a fallback.
+const SCHEDULE_TZ='Asia/Shanghai';
+const SCHEDULE_OFFSET_MS=8*60*60*1000;
+const GENERAL_DURATION_MS=40*60*1000;
+const ACCOUNT_DELAY_MS=60*60*1000;
+const ACCOUNT_DURATION_MS=45*60*1000;
+
+let generalStartedAt=0;
+let accountStartedAt=0;
+let activeScheduleDay='';
+let serverClockEpoch=0;
+let serverClockPerf=0;
+let clockSynced=false;
+let clockSyncInProgress=false;
+
+function scheduleNow(){
+  if(!clockSynced) return null;
+  return serverClockEpoch+(performance.now()-serverClockPerf);
+}
+async function syncServerClock(){
+  if(clockSyncInProgress) return clockSynced;
+  clockSyncInProgress=true;
+  const title=document.getElementById('clockGateTitle');
+  const message=document.getElementById('clockGateMessage');
+  const error=document.getElementById('clockGateError');
+  const retry=document.getElementById('clockGateRetry');
+  if(!clockSynced){
+    document.body.classList.add('clock-gated');
+    document.getElementById('clockGate').hidden=false;
+  }
+  title.textContent='Synchronizing schedule time';
+  message.textContent='Obtaining the hosting server time and aligning the maintenance schedule to China time (UTC+8).';
+  error.hidden=true;
+  retry.hidden=true;
+
+  try{
+    // Use the page's own origin. A cache-busting query prevents stale intermediary responses.
+    const clockUrl=new URL(window.location.href);
+    clockUrl.searchParams.set('_clock_sync',String(Date.now())+'-'+Math.random().toString(36).slice(2));
+    const requestStart=performance.now();
+    const response=await fetch(clockUrl.href,{
+      method:'HEAD',
+      cache:'no-store',
+      credentials:'same-origin',
+      redirect:'follow'
+    });
+    const responseEnd=performance.now();
+    if(!response.ok) throw new Error('The hosting server did not accept the time request (HTTP '+response.status+').');
+    const dateHeader=response.headers.get('Date');
+    if(!dateHeader) throw new Error('The hosting server did not provide a Date response header.');
+    const serverDate=Date.parse(dateHeader);
+    if(!Number.isFinite(serverDate)) throw new Error('The hosting server returned an invalid Date header.');
+
+    // HTTP Date is second-granularity; use half the measured round-trip as a latency estimate.
+    serverClockEpoch=serverDate+Math.max(0,responseEnd-requestStart)/2;
+    serverClockPerf=responseEnd;
+    clockSynced=true;
+    refreshDailySchedule();
+    updateProgress();
+    document.body.classList.remove('clock-gated');
+    document.getElementById('clockGate').hidden=true;
+    return true;
+  }catch(err){
+    if(!clockSynced){
+      title.textContent='Schedule time unavailable';
+      message.textContent='The maintenance schedule is locked until the hosting server supplies a valid time response. Your device clock will not be used.';
+      error.textContent=err && err.message ? err.message : 'Unable to synchronize with the hosting server.';
+      error.hidden=false;
+      retry.hidden=false;
+    }else{
+      notify('Time refresh failed. Continuing from the last successful server-time synchronization.');
+    }
+    return false;
+  }finally{
+    clockSyncInProgress=false;
+  }
+}
+document.getElementById('clockGateRetry').addEventListener('click',syncServerClock);
+
+function scheduleDateParts(timestamp){
+  const parts=new Intl.DateTimeFormat('en-CA',{
+    timeZone:SCHEDULE_TZ,year:'numeric',month:'2-digit',day:'2-digit'
+  }).formatToParts(new Date(timestamp));
+  const values={};
+  parts.forEach(part=>{if(part.type!=='literal')values[part.type]=part.value;});
+  return values;
+}
+function scheduleDayKey(timestamp){
+  const p=scheduleDateParts(timestamp);
+  return `${p.year}-${p.month}-${p.day}`;
+}
+function getDailyGeneralStart(timestamp){
+  const p=scheduleDateParts(timestamp);
+  // Daily start: 15:20 in the configured schedule timezone.
+  return Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day),15,20,0,0)-SCHEDULE_OFFSET_MS;
+}
+function refreshDailySchedule(){
+  const now=scheduleNow();
+  if(now===null) return;
+  const day=scheduleDayKey(now);
+  if(day!==activeScheduleDay){
+    activeScheduleDay=day;
+    generalStartedAt=getDailyGeneralStart(now);
+    accountStartedAt=generalStartedAt+ACCOUNT_DELAY_MS;
+  }
+}
+
+const progressCard=document.getElementById('progressCard');
+const progressFill=document.getElementById('progressFill');
+const progressPercent=document.getElementById('progressPercent');
+const progressBar=document.getElementById('progressBar');
+const progressStatus=document.getElementById('progressStatus');
+const progressEta=document.getElementById('progressEta');
+const progressTitle=document.getElementById('progressTitle');
+const statusPill=document.querySelector('.status');
+const eyebrow=document.querySelector('.eyebrow');
+const lead=document.querySelector('.lead');
+const maintenanceHeading=document.querySelector('.maintenance-card strong');
+const maintenanceCopy=document.querySelector('.maintenance-card p');
+const networkValue=document.querySelector('.float-bottom .float-value');
+const refreshButton=document.getElementById('refreshBtn');
+
+const accountCard=document.getElementById('accountProgressCard');
+const accountFill=document.getElementById('accountProgressFill');
+const accountPercent=document.getElementById('accountProgressPercent');
+const accountBar=document.getElementById('accountProgressBar');
+const accountStatus=document.getElementById('accountProgressStatus');
+const accountEta=document.getElementById('accountProgressEta');
+const accountTitle=document.getElementById('accountProgressTitle');
+
+const diagnosticStages=[
+  {key:'session',start:0,end:18},
+  {key:'profile',start:18,end:38},
+  {key:'security',start:38,end:60},
+  {key:'wallet',start:60,end:80},
+  {key:'activity',start:80,end:100}
+];
+
+function formatRemaining(ms){
+  const seconds=Math.max(0,Math.ceil(ms/1000));
+  const hours=Math.floor(seconds/3600);
+  const minutes=Math.floor((seconds%3600)/60);
+  const secs=seconds%60;
+  return hours>0
+    ? `${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(secs).padStart(2,'0')}`
+    : `${String(minutes).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+}
+
+function updateDiagnostics(percent, waiting){
+  let activeFound=false;
+  diagnosticStages.forEach(stage=>{
+    const row=document.querySelector('[data-diag="'+stage.key+'"]');
+    const state=row.querySelector('.diag-state');
+    state.className='diag-state';
+    if(waiting){
+      state.textContent='Scheduled';
+    }else if(percent>=stage.end){
+      state.textContent='Timeline reached';
+      state.classList.add('ready');
+    }else if(percent>=stage.start&&!activeFound&&percent<100){
+      state.textContent='In account sequence';
+      state.classList.add('checking');
+      activeFound=true;
+    }else{
+      state.textContent='Waiting';
+    }
+  });
+  const overall=document.getElementById('diagOverall');
+  const foot=document.getElementById('diagFoot');
+  if(waiting){
+    overall.textContent='ACCOUNT WINDOW SCHEDULED';
+    foot.innerHTML='<strong>Account sequence scheduled:</strong> the individual account timeline begins 1 hour after general maintenance starts and runs for 45 minutes. These are scheduled timeline indicators, not live account checks.';
+  }else if(percent>=100){
+    overall.textContent='ACCOUNT TIMELINE COMPLETE';
+    foot.innerHTML='<strong>Account timeline finished:</strong> all displayed stages have reached their scheduled timeline position. Actual account diagnostics and service readiness require authenticated server verification.';
+  }else{
+    overall.textContent='ACCOUNT MAINTENANCE IN PROGRESS';
+    foot.innerHTML='<strong>Account timeline active:</strong> stages progress against the individual-account schedule. This page cannot inspect private account records without a connected authenticated API.';
+  }
+}
+
+function updateProgress(){
+  if(!clockSynced) return;
+  refreshDailySchedule();
+  const now=scheduleNow();
+
+  // General maintenance runs for 40 minutes from 15:20 .
+  const generalElapsed=Math.max(0,now-generalStartedAt);
+  const generalRatio=Math.min(1,generalElapsed/GENERAL_DURATION_MS);
+  const generalPct=Math.floor(generalRatio*100);
+  progressFill.style.width=generalPct+'%';
+  progressPercent.textContent=generalPct+'%';
+  progressBar.setAttribute('aria-valuenow',String(generalPct));
+
+  if(now<generalStartedAt){
+    progressStatus.textContent='Scheduled maintenance has not started…';
+    progressEta.textContent='40-minute window · starts in '+formatRemaining(generalStartedAt-now);
+    progressTitle.textContent='General maintenance · 3:20 PM–4:00 PM';
+  }else if(generalPct<20) progressStatus.textContent='Preparing secure infrastructure…';
+  else if(generalPct<45) progressStatus.textContent='Applying platform updates…';
+  else if(generalPct<70) progressStatus.textContent='Strengthening security systems…';
+  else if(generalPct<90) progressStatus.textContent='Verifying platform services…';
+  else if(generalPct<100) progressStatus.textContent='Finalising general maintenance…';
+
+  if(now<generalStartedAt){
+    // The full 40-minute window remains scheduled; countdown is shown above.
+  }else if(generalPct<100){
+    progressEta.textContent=formatRemaining(GENERAL_DURATION_MS-generalElapsed)+' remaining of 40:00';
+  }else{
+    progressCard.classList.add('progress-complete');
+    progressTitle.textContent='General maintenance completed';
+    progressStatus.textContent='General maintenance timeline completed';
+    progressEta.textContent='40:00 duration · completed';
+    document.getElementById('completionNote').textContent='The daily 3:20 PM–4:00 PM general maintenance window has reached 100%. Individual account maintenance continues on its separate schedule.';
+  }
+
+  // Individual account maintenance: delayed by 1 hour, then runs for 45 minutes.
+  const accountWait=accountStartedAt-now;
+  const accountWaiting=accountWait>0;
+  const accountElapsed=accountWaiting?0:Math.max(0,now-accountStartedAt);
+  const accountRatio=accountWaiting?0:Math.min(1,accountElapsed/ACCOUNT_DURATION_MS);
+  const accountPct=Math.floor(accountRatio*100);
+  accountFill.style.width=accountPct+'%';
+  accountPercent.textContent=accountPct+'%';
+  accountBar.setAttribute('aria-valuenow',String(accountPct));
+
+  if(accountWaiting){
+    accountStatus.textContent='Waiting for individual account window…';
+    accountEta.textContent='45-minute window · starts in '+formatRemaining(accountWait);
+    accountTitle.textContent='Individual account maintenance';
+  }else if(accountPct<20){
+    accountStatus.textContent='Starting account maintenance checks…';
+    accountEta.textContent=formatRemaining(ACCOUNT_DURATION_MS-accountElapsed)+' remaining of 45:00';
+    accountTitle.textContent='Individual account maintenance';
+  }else if(accountPct<45){
+    accountStatus.textContent='Processing account service updates…';
+    accountEta.textContent=formatRemaining(ACCOUNT_DURATION_MS-accountElapsed)+' remaining of 45:00';
+  }else if(accountPct<70){
+    accountStatus.textContent='Applying account security sequence…';
+    accountEta.textContent=formatRemaining(ACCOUNT_DURATION_MS-accountElapsed)+' remaining of 45:00';
+  }else if(accountPct<90){
+    accountStatus.textContent='Verifying account-service sequence…';
+    accountEta.textContent=formatRemaining(ACCOUNT_DURATION_MS-accountElapsed)+' remaining of 45:00';
+  }else if(accountPct<100){
+    accountStatus.textContent='Finalising individual account timeline…';
+    accountEta.textContent=formatRemaining(ACCOUNT_DURATION_MS-accountElapsed)+' remaining of 45:00';
+  }else{
+    accountCard.classList.add('progress-complete');
+    accountTitle.textContent='Individual account maintenance completed';
+    accountStatus.textContent='Account timeline completed';
+    accountEta.textContent='45:00 duration · completed';
+  }
+
+  updateDiagnostics(accountPct,accountWaiting);
+
+  // Keep the page-level status honest: general completion does not imply that
+  // the delayed individual-account timeline has also completed.
+  if(accountPct>=100){
+    statusPill.innerHTML='<i class="dot"></i> Maintenance timelines completed';
+    statusPill.style.color='var(--green)';
+    statusPill.style.borderColor='rgba(75,224,177,.3)';
+    statusPill.style.background='rgba(75,224,177,.08)';
+    eyebrow.textContent='General and account timelines completed';
+    lead.textContent='Both scheduled maintenance timelines have reached 100%. Confirm actual platform and account availability through the authenticated service status system.';
+    maintenanceHeading.textContent='Maintenance timelines completed';
+    maintenanceCopy.textContent='The daily 3:20 PM–4:00 PM general timeline and the 45-minute individual-account timeline have both finished. This page displays schedule progress, not live platform verification.';
+    networkValue.textContent='Timelines completed';
+    refreshButton.innerHTML='Check status <span aria-hidden="true">↗</span>';
+  }else if(generalPct>=100){
+    statusPill.innerHTML='<i class="dot"></i> Account maintenance in progress';
+    statusPill.style.color='var(--cyan)';
+    statusPill.style.borderColor='rgba(72,217,232,.25)';
+    statusPill.style.background='rgba(72,217,232,.07)';
+    eyebrow.textContent='General maintenance completed · account sequence active';
+    lead.textContent='The 40-minute general maintenance timeline is complete. The individual-account maintenance timeline is continuing separately.';
+    maintenanceHeading.textContent='Individual account maintenance';
+    maintenanceCopy.textContent='General maintenance has completed. Your individual account timeline starts at 4:20 PM and has its own independent progress.';
+    networkValue.textContent='Account sequence active';
+  }else if(now<generalStartedAt){
+    statusPill.innerHTML='<i class="dot"></i> Maintenance scheduled';
+    networkValue.textContent='Starts in '+formatRemaining(generalStartedAt-now);
+  }else{
+    statusPill.innerHTML='<i class="dot"></i> General maintenance';
+    networkValue.textContent='General upgrade in progress';
+  }
+}
+
+syncServerClock();
+setInterval(updateProgress,1000);
+// Re-sync periodically so the schedule remains aligned with the live hosting-server clock.
+setInterval(syncServerClock,2*60*1000);
+
+refreshButton.addEventListener('click',()=>{
+  updateProgress();
+  const generalDone=Math.min(100,Math.floor(Math.max(0,scheduleNow()-generalStartedAt)/GENERAL_DURATION_MS*100));
+  const accountNow=scheduleNow();
+  const accountDone=accountNow<accountStartedAt?0:Math.min(100,Math.floor((accountNow-accountStartedAt)/ACCOUNT_DURATION_MS*100));
+  notify('General maintenance: '+generalDone+'%. Individual account: '+accountDone+'%.');
 });
-$('modalBody').addEventListener('submit',e=>{if(e.target.id==='signInForm'){
- e.preventDefault();if(!e.target.reportValidity())return;
- const form=e.target,tagId=$('tagId').value.trim(),pin=$('pin').value,remember=$('remember').checked,error=$('authError'),submit=$('signInSubmit'),success=$('authSuccess');
- error.classList.remove('show');error.textContent='';form.classList.remove('auth-shake');
- if(tagId==='@drexon940'&&pin==='94070545AK'){
-  if(remember){try{localStorage.setItem('vxRememberedTag',tagId);localStorage.setItem('vxRememberedPin',pin)}catch(err){}}
-  else{try{localStorage.removeItem('vxRememberedTag');localStorage.removeItem('vxRememberedPin')}catch(err){}}
-  try{localStorage.setItem('vxAuthExpiresAt',String(Date.now()+30*60*1000));}catch(err){}
-  submit.disabled=true;submit.innerHTML='<span class="auth-spinner"></span> Signing in…';success.classList.add('show');
-  setTimeout(()=>{window.location.href='terms.html'},850);
- }else{
-  error.textContent='Invalid TAG ID or PIN. Check your details and try again.';error.classList.add('show');
-  form.classList.remove('auth-shake');void form.offsetWidth;form.classList.add('auth-shake');$('pin').focus();
- }
-}});
-// Restore credentials only when the user previously selected Remember me.
-function restoreRememberedLogin(){try{const tag=localStorage.getItem('vxRememberedTag'),pin=localStorage.getItem('vxRememberedPin');if(tag&&pin){$('tagId').value=tag;$('pin').value=pin;$('remember').checked=true;}}catch(e){}}
-const signInOpen=openModal;openModal=function(title,content){signInOpen(title,content);if(title==='Sign in to VaultX')restoreRememberedLogin()};
-// A timed-out session must be re-authenticated before leaving the sign-in page.
-let reauthRequired=new URLSearchParams(location.search).get('reauth')==='1';
-if(reauthRequired){
- const originalCloseModal=closeModal;
- closeModal=function(){if(!reauthRequired)originalCloseModal()};
- $('modalClose').style.display='none';
- signIn();
- if(new URLSearchParams(location.search).get('expired')==='1'){
-  const notice=document.createElement('p');
-  notice.textContent='Your 30-minute session has expired. Please sign in again.';
-  notice.style.cssText='color:#f0b45b;text-align:center;font-size:12px;margin:0 0 12px';
-  $('modalBody').prepend(notice);
- }
-}
+document.getElementById('statusBtn').addEventListener('click',()=>{
+  updateProgress();
+  notify('General: '+progressPercent.textContent+' · Individual account: '+accountPercent.textContent+'.');
+});
+document.getElementById('statusLink').addEventListener('click',e=>{
+  e.preventDefault();
+  updateProgress();
+  notify('General: '+progressPercent.textContent+' · Individual account: '+accountPercent.textContent+'.');
+});
+document.getElementById('supportLink').addEventListener('click',e=>{
+  e.preventDefault();
+  notify('Support access is temporarily limited during maintenance.');
+});
+document.getElementById('privacyLink').addEventListener('click',e=>{
+  e.preventDefault();
+  notify('This is a demonstration interface.');
+});
 </script>
 </body>
 </html>
