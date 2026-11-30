@@ -131,6 +131,64 @@ footer{border-color:rgba(111,190,226,.17)}
 @media(max-width:760px){.shell{padding-top:17px}.topbar{border-radius:0 0 15px 15px}.visual{min-height:320px}.orb{width:285px;height:285px}.ring.one{width:280px;height:165px}.ring.two{width:305px;height:185px}.ring.three{width:250px;height:250px}.core{width:150px;height:150px}.core svg{width:78px}.float-top{left:0;top:8px}.float-bottom{right:0;bottom:12px}.diag-list{grid-template-columns:1fr}.progress-card,.diagnostics-card{max-width:none}.metrics{gap:9px}}
 @media(prefers-reduced-motion:reduce){.progress-fill:after{animation:none}}
 
+
+
+/* CARDRO stability pass: keep the animated details, prevent layout shifts. */
+html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+body {
+  overflow-x: clip;
+}
+.topbar {
+  position: relative;
+}
+main {
+  align-items: start;
+}
+.copy {
+  min-width: 0;
+}
+.visual {
+  align-self: center;
+}
+.progress-meta {
+  min-height: 2.8em;
+}
+.progress-meta > span {
+  min-width: 0;
+}
+.metric {
+  min-width: 0;
+}
+.metric strong {
+  overflow-wrap: anywhere;
+}
+.diag-foot {
+  min-height: 4.8em;
+}
+.ring.three {
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+}
+.dot,
+.ring.three,
+.progress-fill:after {
+  transform-style: preserve-3d;
+}
+@media (max-width:760px) {
+  main {
+    align-items: start;
+  }
+  .visual {
+    align-self: stretch;
+  }
+  .progress-meta {
+    min-height: 3.8em;
+  }
+}
+
 </style>
 </head>
 <body class="clock-gated">
