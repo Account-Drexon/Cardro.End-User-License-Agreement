@@ -71,6 +71,103 @@ footer{display:flex;justify-content:space-between;gap:15px;align-items:center;ma
 .clock-gate-error{color:#ffc77f!important;margin-top:10px!important}
 body.clock-gated .shell{visibility:hidden}
 #clockGate[hidden]{display:none}
+
+
+/* CARDRO advanced command-centre visual system — presentation only; all copy and logic remain untouched. */
+:root{--bg:#050914;--panel:#0b1425;--line:rgba(111,190,226,.18);--muted:#91a5c2;--text:#eff8ff;--cyan:#59f0e4;--blue:#6d8cff;--green:#58efbb}
+html{background:#050914}
+body{background:radial-gradient(ellipse at 78% 12%,rgba(45,111,194,.19),transparent 34%),radial-gradient(ellipse at 12% 48%,rgba(25,190,190,.09),transparent 38%),linear-gradient(135deg,#050914 0%,#091326 48%,#050914 100%)}
+body:before{opacity:.16;background-size:36px 36px;mask-image:radial-gradient(ellipse at 50% 20%,black,transparent 78%)}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.18;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(117,207,255,.025) 4px 5px);mix-blend-mode:screen}
+.shell{max-width:1240px;padding-top:28px}
+.topbar{background:rgba(5,10,21,.78);border:1px solid rgba(109,183,226,.13);border-top:0;border-radius:0 0 20px 20px;box-shadow:0 18px 45px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035)}
+.brand{letter-spacing:1.1px}.brand-mark{border-radius:11px;box-shadow:0 0 0 5px rgba(72,217,232,.06),0 0 28px rgba(72,217,232,.24)}
+.status{border-color:rgba(255,183,92,.3);background:linear-gradient(110deg,rgba(255,183,92,.12),rgba(255,183,92,.035));box-shadow:inset 0 0 16px rgba(255,183,92,.04)}
+main{gap:clamp(35px,6vw,82px);padding-top:76px;padding-bottom:64px;min-height:590px}
+.copy{position:relative;z-index:1}
+.eyebrow{letter-spacing:2.7px}.eyebrow:before{width:34px;height:2px;box-shadow:0 0 12px var(--cyan)}
+h1{font-weight:850;letter-spacing:-4px;text-shadow:0 8px 36px rgba(52,154,211,.12)}h1 em{background-image:linear-gradient(100deg,#65f5e8 0%,#76baff 48%,#8d91ff 100%)}
+.lead{color:#b3c3d9;max-width:570px}
+.maintenance-card{position:relative;overflow:hidden;border-radius:18px;border-color:rgba(91,190,224,.2);background:linear-gradient(125deg,rgba(19,43,66,.76),rgba(9,20,38,.88));box-shadow:0 16px 42px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.045)}
+.maintenance-card:after,.progress-card:after,.diagnostics-card:after{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:linear-gradient(90deg,transparent,rgba(105,232,245,.5),transparent);pointer-events:none}
+.info-icon{border:1px solid rgba(72,217,232,.22);box-shadow:0 0 22px rgba(72,217,232,.1)}
+.progress-card{position:relative;overflow:hidden;max-width:570px;margin-top:16px;padding:20px 21px;border-radius:18px;border:1px solid rgba(94,193,226,.23);background:linear-gradient(145deg,rgba(15,34,57,.93),rgba(8,17,33,.94));box-shadow:0 18px 44px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.055)}
+.progress-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(74,224,235,.055),transparent 35%,transparent 72%,rgba(102,130,255,.055))}
+.progress-heading{position:relative;z-index:1;margin-bottom:15px}.progress-heading strong{font-size:12px;letter-spacing:.35px;color:#e5f5ff}
+.progress-percent{min-width:56px;padding:6px 9px;text-align:center;border:1px solid rgba(72,217,232,.22);border-radius:9px;background:rgba(72,217,232,.08);font-size:13px;text-shadow:0 0 14px rgba(72,217,232,.4)}
+.progress-track{position:relative;height:11px;border:1px solid rgba(139,179,216,.13);border-radius:4px;background:repeating-linear-gradient(90deg,#1c2e47 0 8px,#14243a 8px 11px);box-shadow:inset 0 2px 5px rgba(0,0,0,.5)}
+.progress-fill{position:relative;overflow:hidden;border-radius:3px;background:linear-gradient(90deg,#2bc8d6,#59f0e4 55%,#7793ff);box-shadow:0 0 18px rgba(72,217,232,.42)}
+.progress-fill:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.48) 48%,transparent 72%);transform:translateX(-100%);animation:cardro-scan 2.8s ease-in-out infinite}
+.progress-meta{position:relative;z-index:1;margin-top:12px;font-size:10px;color:#91a7c3;letter-spacing:.15px}
+.account-progress-card{border-color:rgba(126,139,255,.28);background:linear-gradient(145deg,rgba(23,31,67,.92),rgba(9,17,36,.96))}
+.account-progress-card .progress-track{background:repeating-linear-gradient(90deg,#252c50 0 8px,#171e3d 8px 11px)}
+.account-progress-card .progress-fill{background:linear-gradient(90deg,#647eff,#9b8cff 58%,#69d8ff)}
+.progress-complete{border-color:rgba(75,224,177,.38);box-shadow:0 16px 42px rgba(0,0,0,.2),0 0 25px rgba(75,224,177,.06),inset 0 1px rgba(255,255,255,.05)}
+.progress-complete .progress-fill:after{animation:none;opacity:.15}
+.completion-note{position:relative;z-index:1;color:#c0f5e2}
+.diagnostics-card{position:relative;overflow:hidden;max-width:570px;border-radius:18px;border-color:rgba(100,160,214,.2);background:linear-gradient(145deg,rgba(12,26,46,.96),rgba(8,16,31,.96));box-shadow:0 18px 45px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.04)}
+.diag-head{padding-bottom:14px;border-bottom:1px solid rgba(125,173,218,.14)}
+.diag-live{border:1px solid rgba(72,217,232,.2);border-radius:7px;padding:7px 9px;background:rgba(72,217,232,.07);letter-spacing:1px}
+.diag-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+.diag-row{min-height:65px;padding:11px 12px;border:1px solid rgba(124,164,207,.12);border-radius:11px;background:linear-gradient(135deg,rgba(22,40,64,.68),rgba(10,22,40,.65));transition:border-color .25s,transform .25s,background .25s}
+.diag-row:hover{transform:translateY(-2px);border-color:rgba(72,217,232,.3);background:rgba(22,48,72,.78)}
+.diag-name{font-size:11px;color:#e3f2ff}.diag-detail{font-size:9px;color:#8196b3;margin-top:5px}.diag-state{font-size:9px;letter-spacing:.7px;color:#8fa6c3}
+.diag-foot{margin-bottom:0;padding:12px 13px;border:1px solid rgba(72,217,232,.12);border-radius:10px;background:rgba(72,217,232,.045);color:#a9bfd6;font-size:11px;line-height:1.6}
+.actions{margin-top:20px}.btn{border-radius:10px;border-color:rgba(124,171,216,.2);background:linear-gradient(135deg,#172944,#101d32);box-shadow:0 8px 20px rgba(0,0,0,.18);letter-spacing:.2px}.btn.primary{background:linear-gradient(105deg,#4be3dc,#7195ff);box-shadow:0 8px 25px rgba(66,177,220,.2),inset 0 1px rgba(255,255,255,.4)}
+.visual{min-height:460px;isolation:isolate}.orb{width:390px;height:390px;background:radial-gradient(circle at 50% 50%,rgba(70,228,228,.16),rgba(57,102,211,.11) 40%,transparent 72%);filter:blur(8px)}
+.ring{box-shadow:0 0 24px rgba(72,217,232,.035)}.ring.one{width:370px;height:218px;border-color:rgba(93,220,236,.26)}.ring.two{width:405px;height:246px;border-color:rgba(113,139,255,.24)}.ring.three{width:320px;height:320px;border-width:1px;border-color:rgba(89,215,229,.28);box-shadow:0 0 28px rgba(72,217,232,.06)}
+.core{width:190px;height:190px;border-radius:50%;transform:none;background:radial-gradient(circle at 35% 25%,#1c4960,#101d39 62%,#10162d);box-shadow:0 0 0 12px rgba(72,217,232,.035),0 0 0 26px rgba(99,139,255,.025),0 0 85px rgba(59,157,209,.24),inset 0 0 35px rgba(85,216,229,.13)}
+.core:before{content:"";position:absolute;inset:9px;border:1px solid rgba(103,230,237,.22);border-radius:50%;box-shadow:inset 0 0 22px rgba(72,217,232,.08)}
+.core svg{width:96px;transform:none}.orbit-dot{width:8px;height:8px;box-shadow:0 0 20px currentColor}.orbit-dot.a{top:57px;right:70px}.orbit-dot.b{bottom:68px;left:64px}
+.floating{border-radius:12px;border-color:rgba(111,190,226,.2);background:rgba(8,19,36,.82);box-shadow:0 15px 38px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.05)}
+.float-top{top:35px;left:-4px}.float-bottom{right:-8px;bottom:35px}
+.metrics{gap:14px;border-top:1px solid rgba(111,190,226,.2);padding-top:25px}
+.metric{position:relative;overflow:hidden;border-radius:16px;border-color:rgba(111,190,226,.17);background:linear-gradient(145deg,rgba(16,31,53,.82),rgba(8,17,32,.82));box-shadow:0 12px 30px rgba(0,0,0,.15),inset 0 1px rgba(255,255,255,.035)}
+.metric:before{content:"";position:absolute;left:17px;right:17px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(85,224,235,.38),transparent)}
+.metric strong{font-size:17px}.metric label{letter-spacing:1.3px}
+footer{border-color:rgba(111,190,226,.17)}
+.toast{border-color:rgba(72,217,232,.35);background:rgba(8,24,42,.96);box-shadow:0 14px 45px rgba(0,0,0,.4),0 0 25px rgba(72,217,232,.08);backdrop-filter:blur(16px)}
+@keyframes cardro-scan{0%,18%{transform:translateX(-110%)}70%,100%{transform:translateX(110%)}}
+@media(max-width:760px){.shell{padding-top:17px}.topbar{border-radius:0 0 15px 15px}.visual{min-height:320px}.orb{width:285px;height:285px}.ring.one{width:280px;height:165px}.ring.two{width:305px;height:185px}.ring.three{width:250px;height:250px}.core{width:150px;height:150px}.core svg{width:78px}.float-top{left:0;top:8px}.float-bottom{right:0;bottom:12px}.diag-list{grid-template-columns:1fr}.progress-card,.diagnostics-card{max-width:none}.metrics{gap:9px}}
+@media(prefers-reduced-motion:reduce){.progress-fill:after{animation:none}}
+
+
+/* Header logo: complete circular mark with a slim, subtle badge ring. */
+.topbar .brand-mark{
+  width:42px;
+  height:42px;
+  min-width:42px;
+  min-height:42px;
+  flex:0 0 42px;
+  display:grid;
+  place-items:center;
+  padding:2px;
+  border-radius:50%;
+  overflow:visible;
+  background:linear-gradient(145deg,rgba(76,226,233,.13),rgba(83,125,255,.10));
+  border:1px solid rgba(105,222,235,.42);
+  box-shadow:0 0 0 3px rgba(72,217,232,.045),0 0 18px rgba(72,217,232,.16);
+}
+.topbar .brand-mark svg{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  flex:none;
+  overflow:visible;
+  object-fit:contain;
+}
+@media(max-width:760px){
+  .topbar .brand-mark{
+    width:40px;
+    height:40px;
+    min-width:40px;
+    min-height:40px;
+    flex-basis:40px;
+  }
+}
+
 </style>
 </head>
 <body class="clock-gated">
@@ -102,7 +199,7 @@ body.clock-gated .shell{visibility:hidden}
   <section class="copy">
     <div class="eyebrow">Service System Upgrade in progress</div>
     <h1>CARDRO<br><em>stronger than ever!</em></h1>
-    <p class="lead">Our platform is currently undergoing scheduled maintenance as we deploy infrastructure upgrades and security enhancements. General maintenance runs daily from 1:00 AM to 11:00 PM. Individual account maintenance runs daily from 2:22 AM to 8:00 AM.</p>
+    <p class="lead">Our platform is currently undergoing scheduled maintenance as we deploy infrastructure upgrades and security enhancements. General maintenance runs from 1:00 AM to 11:00 PM. Individual account maintenance runs from 2:22 AM to 8:00 AM.</p>
     <div class="maintenance-card">
       <div class="info-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
       <div><strong>What’s happening?</strong><p>We’re improving platform performance, strengthening security systems, and preparing new features. Verification and account services may be temporarily unavailable.</p></div>
@@ -113,7 +210,7 @@ body.clock-gated .shell{visibility:hidden}
         <div class="progress-fill" id="progressFill"></div>
       </div>
       <div class="progress-meta"><span id="progressStatus">General maintenance starting…</span><span id="progressEta">Running automatically</span></div>
-      <div class="completion-note" id="completionNote">Maintenance sequence completed successfully. The scheduled upgrade steps have reached 100%. The general maintenance window runs daily from 1:00 AM to 11:00 PM. It does not verify live platform availability.</div>
+      <div class="completion-note" id="completionNote">Maintenance sequence completed successfully. The scheduled upgrade steps have reached 100%. The general maintenance window runs from 1:00 AM to 11:00 PM. It does not verify live platform availability.</div>
     </div>
 
 
@@ -130,7 +227,7 @@ body.clock-gated .shell{visibility:hidden}
       <div class="diag-head">
         <div>
           <strong id="diagTitle">Individual account diagnostics</strong>
-          <div class="diag-session">USER ID: 94070545AK DREXON</div>
+          <div class="diag-session">Account Active</div>
         </div>
         <span class="diag-live" id="diagOverall">SERVER CHECK PENDING</span>
       </div>
@@ -161,7 +258,7 @@ body.clock-gated .shell{visibility:hidden}
 <section class="metrics" aria-label="Maintenance information">
   <div class="metric"><div><label>Maintenance mode</label><small>Platform availability</small></div><strong>Active</strong></div>
   <div class="metric"><div><label>Account security</label><small>Protection systems</small></div><strong style="color:var(--green)">Operational</strong></div>
-  <div class="metric"><div><label>Next update</label><small>Service announcement</small></div><strong>February (2027)</strong></div>
+  <div class="metric"><div><label>Next update</label><small>Service announcement</small></div><strong>Soon</strong></div>
 </section>
 <footer><div>© <span id="year"></span> CardroX. Maintenance schedule interface.</div><nav class="footer-links"><a href="#" id="supportLink">Support</a><a href="#" id="statusLink">System status</a><a href="#" id="privacyLink">Privacy</a></nav></footer>
 </div>
@@ -370,7 +467,7 @@ function updateDiagnostics(percent, waiting){
   const overall=document.getElementById('diagOverall');
   const foot=document.getElementById('diagFoot');
   if(waiting){
-    overall.textContent='ACCOUNT WINDOW SCHEDULED';
+    overall.textContent='ACCOUNT SEQUENCE SCHEDULED';
     foot.innerHTML='<strong>Account sequence scheduled:</strong> the individual account timeline starts at 2:22 AM and runs until 8:00 AM.';
   }else if(percent>=100){
     overall.textContent='ACCOUNT MAINTENANCE COMPLETE';
@@ -413,7 +510,7 @@ function updateProgress(){
     progressTitle.textContent='General maintenance completed';
     progressStatus.textContent='General maintenance timeline completed';
     progressEta.textContent='22:00:00 duration · completed';
-    document.getElementById('completionNote').textContent='The daily 1:00 AM–11:00 PM general maintenance window has reached 100%. Individual account maintenance follows its separate 2:22 AM–8:00 AM schedule.';
+    document.getElementById('completionNote').textContent='The 1:00 AM–11:00 PM general maintenance window has reached 100%. Individual account maintenance follows its separate 2:22 AM–8:00 AM schedule.';
   }
 
   // Individual account maintenance: starts at 2:22 AM and runs until 8:00 AM.
@@ -465,7 +562,7 @@ function updateProgress(){
     eyebrow.textContent='General and account timelines completed';
     lead.textContent='Both scheduled maintenance timelines have reached 100%. Confirmed successfully.';
     maintenanceHeading.textContent='Maintenance timelines completed';
-    maintenanceCopy.textContent='The daily 1:00 AM–11:00 PM general timeline and the 2:22 AM–8:00 AM individual-account timeline have both finished. This page displays overall maintenance progress and account maintenance checks.';
+    maintenanceCopy.textContent='The 1:00 AM–11:00 PM general timeline and the 2:22 AM–8:00 AM individual-account timeline have both finished. This page displays overall maintenance progress and account maintenance checks.';
     networkValue.textContent='Timelines completed';
     refreshButton.innerHTML='Check status <span aria-hidden="true">↗</span>';
   }else if(generalPct>=100){
