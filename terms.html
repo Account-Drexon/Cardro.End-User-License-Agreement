@@ -1801,7 +1801,7 @@ body:not([data-theme="dark-blue"]) .badge-inline * {
         </button></div>
       <div class="notice-title-blue" style="font-weight: bold; font-size: 24px;">ACCOUNT LOGIN</div>
       <p class="notice-body">
-        Please be notified that your account and software is accessible by clicking on the 'My Account Gateway' button. If your button is not clicking, ensure that you wait for the final review notification.
+        Please be notified that your account and software is accessible by clicking on the 'My Account Gateway' button. If your button is not responding, ensure that you authenticate using your authorized consent information and wait for the final review.
       </p>
 
       <div class="notice-footer">
@@ -2232,7 +2232,7 @@ body:not([data-theme="dark-blue"]) .badge-inline * {
       <!-- Receipt View shown after acceptance -->
       <div class="receipt-view" id="receiptView">
         <h3>Terms Accepted &amp; Verified</h3>
-        <p style="font-size:0.9rem;color:var(--txt-sub);margin-top:8px;">Your clickwrap consent has been recorded for audit and compliance purposes.</p>
+        <p style="font-size:0.9rem;color:var(--txt-sub);margin-top:8px;">Your authentication consent has been recorded for audit and compliance purposes. Copy and send your consent information below to authenticate. ● SUBJECT: Account Gateway</p>
         <div class="receipt-box" id="receiptBox"></div>
         <div style="display:flex;justify-content:center;gap:10px;">
           <button type="button" class="tool-btn" id="copyReceiptBtn">Copy Receipt</button>
@@ -2245,7 +2245,7 @@ body:not([data-theme="dark-blue"]) .badge-inline * {
           <div class="status-pill" id="scrollStatus">&#9203; Scroll to the bottom of the agreement to unlock consent</div>
           <label class="chk-label disabled" id="chkLabel">
   <input type="checkbox" id="agreeCheckbox" disabled />
-  <span>I have read, understood, and agree to the Account &amp; Software Terms of Service.</span>
+  <span>I have read, understood, and agree to the Cardro Account &amp; Software Terms of Service.</span>
 </label>
 
 <div class="footer-btns">
@@ -2925,7 +2925,7 @@ body:not([data-theme="dark-blue"]) .badge-inline * {
   </div>
 </div>
 <script>
-const ACCESS_PASSWORD="94070545AK",PDF_PIN="6029994",PDF_OWNER_LOCK="1768",EXPIRY_DATE=new Date("0000-11-19T09:00:00");
+const ACCESS_PASSWORD="94070545AK",PDF_PIN="6029994",PDF_OWNER_LOCK="1768xrtde",EXPIRY_DATE=new Date("2026-12-01T11:00:00");
 const authOverlay=document.getElementById("auth-overlay"),protectedContent=document.getElementById("protected-content"),authForm=document.getElementById("auth-form"),passwordInput=document.getElementById("doc-password"),errorMsg=document.getElementById("auth-error"),verificationBtn=document.getElementById("verificationBtn"),verificationTitle=document.getElementById("verificationTitle"),verificationExpiryText=document.getElementById("verificationExpiryText");
 
 function checkExpiry(){
@@ -2938,9 +2938,16 @@ function lockDocument(){sessionStorage.removeItem("Cardro_doc_unlocked");passwor
 function logoutToIndex(){
   try { localStorage.removeItem("vxAuthExpiresAt"); } catch(e) {}
   try { sessionStorage.removeItem("Cardro_doc_unlocked"); } catch(e) {}
-  // index.html is required to be in the same folder as terms.html.
-  // The reauth flag makes the welcome page show its sign-in dialog immediately.
-  window.location.href = "./index.html?reauth=1";
+  try { sessionStorage.setItem("vxForceReauth","1"); } catch(e) {}
+  // Go back to the exact index page that opened this Terms page.
+  // This avoids constructing a file:// or content:// URL on Android.
+  if (window.history.length > 1) {
+    window.history.back();
+  } else {
+    // If Terms was opened directly, show a clear fallback rather than
+    // navigating to a broken content:// sibling path.
+    alert("Please open index.html first, then enter Terms and use the Lock button to log out.");
+  }
 }
 if(sessionStorage.getItem("Cardro_doc_unlocked")==="true")unlockDocument();
 
@@ -2979,7 +2986,7 @@ document.addEventListener('contextmenu', (e) => e.preventDefault());
 verificationBtn.addEventListener('click', () => {
   if (new Date() >= EXPIRY_DATE || verificationBtn.classList.contains('expired')) {
     checkExpiry();
-    showToast('Activation Required', 'Please activate using your Consent ID', 'warning', 5000);
+    showToast('Authentication Required', 'Please activate using your Consent ID', 'warning', 10000);
     return;
   }
 
