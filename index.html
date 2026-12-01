@@ -203,6 +203,19 @@ input, textarea, [contenteditable="true"] {
   -webkit-user-select: none !important;
   user-select: none !important;
 }
+
+/* Long-press maintenance information dialog */
+.maintenance-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(2,8,18,.78);backdrop-filter:blur(9px)}
+.maintenance-modal.open{display:flex}
+.maintenance-modal-card{position:relative;width:min(560px,100%);padding:34px 30px 30px;border:1px solid rgba(91,220,235,.35);border-radius:22px;background:linear-gradient(145deg,#142b43,#091626 78%);box-shadow:0 28px 90px rgba(0,0,0,.58),0 0 35px rgba(76,226,233,.1);text-align:center;color:#eaf6ff;animation:maintenanceModalIn .22s ease-out}
+.maintenance-modal-icon{width:54px;height:54px;margin:0 auto 18px;border-radius:17px;display:grid;place-items:center;background:rgba(76,226,233,.1);border:1px solid rgba(76,226,233,.28);color:#73edf2;font-size:26px}
+.maintenance-modal-card h2{margin:0 0 13px;font-size:clamp(21px,4vw,27px);color:#f4fbff;letter-spacing:-.5px}
+.maintenance-modal-card p{margin:0;color:#bfd0e2;font-size:15px;line-height:1.75}
+.maintenance-modal-card .maintenance-team{margin-top:17px;color:#76e7ed;font-weight:800;letter-spacing:.4px}
+.maintenance-modal-close{position:absolute;right:13px;top:13px;width:34px;height:34px;border:1px solid rgba(255,255,255,.13);border-radius:10px;background:rgba(255,255,255,.06);color:#eaf6ff;font-size:21px;cursor:pointer}
+.maintenance-modal-close:hover{background:rgba(255,255,255,.13)}
+@keyframes maintenanceModalIn{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+
 </style>
 </head>
 <body class="clock-gated">
@@ -296,6 +309,16 @@ input, textarea, [contenteditable="true"] {
   <div class="metric"><div><label>Next update</label><small>Service announcement</small></div><strong>Soon</strong></div>
 </section>
 <footer><div>© <span id="year"></span> CardroX. Maintenance schedule interface.</div><nav class="footer-links"><a href="#" id="supportLink">Support</a><a href="#" id="statusLink">System status</a><a href="#" id="privacyLink">Privacy</a></nav></footer>
+</div>
+
+<div class="maintenance-modal" id="maintenanceInfoModal" role="dialog" aria-modal="true" aria-labelledby="maintenanceInfoTitle" aria-describedby="maintenanceInfoText">
+  <div class="maintenance-modal-card">
+    <button class="maintenance-modal-close" id="maintenanceInfoClose" type="button" aria-label="Close">×</button>
+    <div class="maintenance-modal-icon" aria-hidden="true">ⓘ</div>
+    <h2 id="maintenanceInfoTitle">System Maintenance Information</h2>
+    <p id="maintenanceInfoText">We are sorry, our Maintenance Schedule is ongoing, all services will be restored back once completed. Sorry for the inconvenience this might cause you.</p>
+    <p class="maintenance-team">Cardro Team</p>
+  </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -680,6 +703,36 @@ document.getElementById('privacyLink').addEventListener('click',e=>{
   e.preventDefault();
   notify('System Maintenance Ongoing...');
 });
+// Show the maintenance information window only when a status control is held.
+(function enableStatusLongPressInfo(){
+  const modal=document.getElementById('maintenanceInfoModal');
+  const closeButton=document.getElementById('maintenanceInfoClose');
+  if(!modal||!closeButton) return;
+  let holdTimer=null;
+  let didLongPress=false;
+  let activeButton=null;
+  const openModal=()=>{modal.classList.add('open');document.body.style.overflow='hidden';closeButton.focus();};
+  const closeModal=()=>{modal.classList.remove('open');document.body.style.overflow='';};
+  const clearHold=()=>{if(holdTimer!==null){clearTimeout(holdTimer);holdTimer=null;}};
+  // The primary control changes its label to "Check status" after completion;
+  // the adjacent service-status control is included as well.
+  ['refreshBtn','statusBtn'].forEach(id=>{
+    const button=document.getElementById(id);
+    if(!button) return;
+    button.addEventListener('pointerdown',()=>{
+      clearHold();didLongPress=false;activeButton=button;
+      holdTimer=setTimeout(()=>{didLongPress=true;openModal();},650);
+    });
+    ['pointerup','pointerleave','pointercancel','blur'].forEach(type=>button.addEventListener(type,clearHold));
+    button.addEventListener('click',event=>{
+      if(didLongPress){event.preventDefault();event.stopImmediatePropagation();didLongPress=false;}
+    },true);
+  });
+  closeButton.addEventListener('click',closeModal);
+  modal.addEventListener('click',event=>{if(event.target===modal) closeModal();});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&modal.classList.contains('open')) closeModal();});
+})();
+
 </script>
 </body>
 </html>
